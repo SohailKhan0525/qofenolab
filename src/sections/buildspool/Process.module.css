@@ -24,7 +24,7 @@
   top: 50%; left: -5px; background: #a8482d; border: 1px solid #efe2cc; }
 .plate[data-stage] .swatch::before { background: #776c59; }
 .plate[data-stage="0"] [data-node="0"]::before,.plate[data-stage="1"] [data-node="1"]::before,.plate[data-stage="2"] [data-node="2"]::before { background: #a33d1c; box-shadow: 0 0 0 3px #c6592c3d; }
-.caption { display: block; color: #5a4b39; font: 400 clamp(11px,.84vw,13px)/1.2 var(--bs-mono), monospace; margin-bottom: 9px; }
+.caption { display: block; overflow-wrap: anywhere; color: #5a4b39; font: 400 clamp(11px,.84vw,13px)/1.2 var(--bs-mono), monospace; margin-bottom: 9px; }
 .nameInput { display: block; background: #fffaf0; color: #25231e; width: 100%; min-height: 45px; padding: .3em .55em; font: 500 clamp(17px, 1.55vw, 24px)/1.25 var(--bs-body), Arial, sans-serif; border: 1px solid #948873; border-radius: 2px; }
 .nameInput:focus-visible { outline: 2px solid #943b24; outline-offset: 2px; }
 .tab { width: fit-content; max-width: 100%; display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 2px 10px;

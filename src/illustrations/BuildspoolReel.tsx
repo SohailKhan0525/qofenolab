@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type Ref } from "react";
 
 const steps = (count: number) => Array.from({ length: count }, (_, i) => i);
 const radians = (angle: number) => (Math.PI * angle) / 180;
@@ -30,18 +30,38 @@ function bodySide(start: number, end: number, radius: number) {
   return `M${start} ${-radius}H${end}A${half} ${radius} 0 0 1 ${end} ${radius}H${start}A${half} ${radius} 0 0 1 ${start} ${-radius}Z`;
 }
 
-export function ReelGround() {
+// The last cubic has evenly spaced x controls. A fixed t step therefore
+// advances a monospaced glyph by the same amount along its paper baseline.
+export function looseStrand(turn = 0) {
+  const tension = Math.sin(turn);
+  const lift = 8 * tension;
+  const startY = 421 - lift * .36;
+  const firstY = 450 - lift;
+  const secondY = 380 + lift * .7;
+  const endY = 394 + lift * .18;
+  const path = `M235 286C190 316 ${105 - lift} ${335 + lift} 126 375C147 ${422 + lift} 270 379 314 383C367 385 374 ${startY - 11} 400 ${startY}C472 ${firstY} 544 ${secondY} 616 ${endY}`;
+  function glyph(t: number) {
+    const u = 1 - t;
+    const y = u*u*u*startY + 3*u*u*t*firstY + 3*u*t*t*secondY + t*t*t*endY;
+    const slope = (u*u*(firstY-startY) + 2*u*t*(secondY-firstY) + t*t*(endY-secondY)) / 72;
+    return `translate(${((400 + 216*t) / 6.4).toFixed(3)}cqw, ${((y - 3) / 6.4).toFixed(3)}cqw) rotate(${Math.atan(slope).toFixed(3)}rad) translateY(-100%)`;
+  }
+  return { path, glyph };
+}
+
+export function ReelGround({ wire }: { wire?: Ref<SVGPathElement> }) {
   const id = useId().replace(/[^\w-]/g, "");
   return <svg aria-hidden="true" viewBox="0 0 640 480" fill="none">
     <defs>
       <radialGradient id={`shadow-${id}`}><stop offset="0" stopColor="#3f3327" stopOpacity=".39" /><stop offset=".43" stopColor="#6a614f" stopOpacity=".17" /><stop offset="1" stopColor="#8b806e" stopOpacity="0" /></radialGradient>
+      <path id={`wire-${id}`} ref={wire} d={looseStrand().path} />
     </defs>
     <ellipse cx="328" cy="392" rx="211" ry="35" transform="rotate(6 328 392)" fill={`url(#shadow-${id})`} />
     <ellipse cx="382" cy="397" rx="119" ry="13" fill={`url(#shadow-${id})`} />
     <g strokeLinecap="round">
-      <path d="M235 286C190 316 107 335 126 375C147 420 270 379 314 383C382 387 376 428 442 423C493 419 515 396 579 397" stroke="#96846a" strokeWidth="3.2" opacity=".22" transform="translate(0 3)" />
-      <path data-wire="" d="M235 286C190 316 107 335 126 375C147 420 270 379 314 383C382 387 376 428 442 423C493 419 515 396 579 397" stroke="#b13c1d" strokeWidth="3" />
-      <path d="M235 285.6C190 315.6 107 334.6 126 374.6C147 419.6 270 378.6 314 382.6C382 386.6 376 427.6 442 422.6C493 418.6 515 395.6 579 396.6" stroke="#f2a071" strokeWidth=".8" />
+      <use href={`#wire-${id}`} stroke="#96846a" strokeWidth="3.2" opacity=".22" transform="translate(0 3)" />
+      <use href={`#wire-${id}`} stroke="#b13c1d" strokeWidth="3" />
+      <use href={`#wire-${id}`} stroke="#f2a071" strokeWidth=".8" transform="translate(0 -.6)" />
     </g>
   </svg>;
 }

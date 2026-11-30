@@ -1,61 +1,73 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { sampleUrl } from "@/lib/buildspool/samples";
-import styles from "./Workshop.module.css";
+import { useProject } from "@/lib/buildspool/ProjectContext";
+import { sampleArt } from "@/lib/buildspool/art";
+import { escapeHtml, sampleUrl } from "@/lib/buildspool/samples";
+import { Arrow } from "@/app/labs/buildspool/Mark";
+import styles from "./Handoff.module.css";
 
 const desktopMotion = "(min-width: 760px) and (prefers-reduced-motion: no-preference)";
 
-const instructions = [
-  { title: "Open it locally", copy: "Double-click the file to see the studio page in your browser. The styles and illustrations travel inside it.", icon: "M3 5.5h18v12H3zM7.5 21h9M12 17.5V21" },
-  { title: "Edit it in your own editor", copy: "Find the headline inside the h1 element. Change the words, save, and refresh your browser.", icon: "m8.5 6-6 6 6 6m7-12 6 6-6 6M14 3l-4 18" },
-  { title: "Publish it on your host", copy: "Rename the file to index.html and put it at the root of any static site. There is nothing to install.", icon: "M5 13.5v6h14v-6M12 16V3M7.5 7.5 12 3l4.5 4.5" },
-];
-
 export default function Handoff() {
   const root = useRef<HTMLElement>(null);
+  const { starter, brief, displayName, fileName, byteCount, downloadCurrent } = useProject();
+  const stamp = useMemo(() => ({ __html: sampleArt(starter.id) }), [starter.id]);
+  const headline = brief.headline.trim() || starter.brief.headline;
+
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-sheet-line]", { y: 12, duration: .52, stagger: .09, clearProps: "transform",
-        scrollTrigger: { trigger: root.current, start: "top 85%", once: true } });
+      gsap.from("[data-proof-reveal]", {
+        yPercent: 100, duration: .65, ease: "power3.out",
+        scrollTrigger: { trigger: root.current, start: "top 88%", once: true },
+      });
     });
     media.add(desktopMotion, () => {
-      gsap.to("[data-thread-word]", { x: 105, ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.fromTo("[data-thread-word]", { attr: { startOffset: "12%" } }, {
+        attr: { startOffset: "82%" }, ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: .3 },
+      });
     });
     return () => media.revert();
   }, { scope: root });
 
   return (
-    <section id="handoff" ref={root} className={styles.handoff} aria-labelledby="bs-handoff-title">
-      <div className={`bs-container ${styles.handoffGrid}`}>
-        <div>
-          <h2 id="bs-handoff-title" data-sheet-line="">Keep a working copy.</h2>
-          <p className={styles.handoffLead} data-sheet-line="">Take the original Kiln House starter with you. Its entire page fits in one HTML file you can open, edit, and host yourself.</p>
-          <div className={styles.handoffActions}>
-            <a href={sampleUrl("studio")} download="kiln-house.html">Download the sample <span aria-hidden="true">↓</span></a>
-            <a href="#walkthrough">Try the walkthrough <span aria-hidden="true">↗</span></a>
+    <section id="handoff" ref={root} className={styles.section} aria-labelledby="bs-handoff-title">
+      <div className={`bs-container ${styles.spread}`}>
+        <div className={styles.intro}>
+          <h2 id="bs-handoff-title"><span><span data-proof-reveal>Keep a</span></span>{" "}<span><span data-proof-reveal>working copy.</span></span></h2>
+          <p>The page on your bench fits in one HTML file. Your words, the artwork and the styles all travel together.</p>
+          <div className={styles.actions}>
+            <a href={sampleUrl(starter.id)} download={fileName} onClick={downloadCurrent}>
+              Download the sample
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>
+            </a>
+            <a href="#walkthrough">Try the walkthrough <Arrow direction="up-right" /></a>
           </div>
         </div>
-        <div className={styles.sheet} data-sheet-line="">
-          <div className={styles.sheetHeader}>
-            <span className={styles.sheetName}><svg width="15" height="17" viewBox="0 0 18 21" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M3 1.5h8l4 4.5v13.5H3zM11 1.5v5h4M5.5 11h7m-7 3h5"/></svg>kiln-house.html</span>
-            <span>Handoff notes</span>
+        <div className={styles.proof}>
+          <div className={styles.inner}>
+            <div className={styles.folio}><span>Export proof</span><span>{(byteCount / 1024).toFixed(1)} KiB</span></div>
+            <div className={styles.imprint}>
+              <div><span className={styles.file}>HTML document</span><p data-proof-file>{fileName}</p></div>
+              <div className={styles.stamp} aria-hidden="true" dangerouslySetInnerHTML={stamp} />
+            </div>
+            <div className={styles.excerpt}>
+              <code><span>&lt;title&gt;</span>{escapeHtml(displayName)}<span>&lt;/title&gt;</span></code>
+              <code><span>&lt;h1&gt;</span>{escapeHtml(headline)}<span>&lt;/h1&gt;</span></code>
+            </div>
+            <dl className={styles.notes}>
+              <div><dt>Open</dt><dd>Double-click the file to view it offline.</dd></div>
+              <div><dt>Edit</dt><dd>Change the headline in a text editor, save and refresh.</dd></div>
+              <div><dt>Publish</dt><dd>Rename it to <code>index.html</code> and upload it to your static host.</dd></div>
+            </dl>
           </div>
-          <ol className={styles.steps}>
-            {instructions.map(step => <li key={step.title}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"><path d={step.icon} /></svg>
-              <div><h3>{step.title}</h3><p>{step.copy}</p></div>
-            </li>)}
-          </ol>
-          <div className={styles.thread} aria-hidden="true">
-            <svg viewBox="0 0 620 44" preserveAspectRatio="none" aria-hidden="true" fill="none">
-              <path d="M-14 24c50 0 53-15 92-15s45 21 113 15 105-4 156-1 105-14 137-11 52 16 148 9" stroke="currentColor" strokeWidth="1.1" />
-            </svg>
-            <span data-thread-word="">&lt;/html&gt;</span>
-          </div>
+          <svg className={styles.thread} viewBox="0 0 560 51" fill="none" aria-hidden="true">
+            <path id="bs-handoff-strand" d="M-5 31C55 31 88 15 143 22S217 47 288 28S373 10 412 21S493 39 565 22" stroke="currentColor" strokeWidth="1.1"/>
+            <text dy="-4" fill="currentColor"><textPath href="#bs-handoff-strand" startOffset="64%" data-thread-word="">&lt;/html&gt;</textPath></text>
+          </svg>
         </div>
       </div>
     </section>

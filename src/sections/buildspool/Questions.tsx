@@ -27,7 +27,7 @@ export default function Questions() {
       <h2 id="bs-questions-heading">Before you<br />build.</h2>
       <div className={styles.faqs}>{answers.map(([question, answer]) =>
         <details key={question} onToggle={() => ScrollTrigger.refresh()}>
-          <i aria-hidden="true" data-answer-rule /><summary>{question}<span aria-hidden="true" /></summary>
+          <summary><i aria-hidden="true" data-answer-rule />{question}<span aria-hidden="true" /></summary>
           <p>{answer}</p>
         </details>)}</div>
     </div>

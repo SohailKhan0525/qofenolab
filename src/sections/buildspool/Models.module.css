@@ -30,6 +30,13 @@
 .hostLead { --wire: #52544c; --wire-glint: #77796f; }
 .section:has(input[value="hosted"]:checked) .localLead { --wire: #52544c; --wire-glint: #77796f; }
 .section:has(input[value="hosted"]:checked) .hostLead { --wire: #d77646; --wire-glint: #ffbc83; }
+.trace { opacity:0; }
+.section [data-tracing] .localLead,
+.section:has(input[value="hosted"]:checked) [data-tracing] .hostLead { --wire:#9c5a36; --wire-glint:#c8875d; }
+.section [data-tracing] .localLead .trace,
+.section:has(input[value="hosted"]:checked) [data-tracing] .hostLead .trace { opacity:1; }
+.section:has(input[value="hosted"]:checked) [data-tracing] .localLead { --wire:#52544c; --wire-glint:#77796f; }
+.section:has(input[value="hosted"]:checked) [data-tracing] .localLead .trace { opacity:0; }
 .localLamp { fill: #f4a466; }
 .hostLamp { fill: #272923; }
 .section:has(input[value="hosted"]:checked) .localLamp { fill: #272923; }

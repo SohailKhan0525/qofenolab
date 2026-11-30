@@ -69,6 +69,7 @@ function Patchboard() {
           <path d={wire.path} stroke="#1a1c18" strokeWidth="11" transform="translate(0 3)" strokeLinecap="round"/>
           <path d={wire.path} stroke="var(--wire)" strokeWidth="7.5" strokeLinecap="round" />
           <path d={wire.path} stroke="var(--wire-glint)" strokeWidth="1.6" transform="translate(0 -1.6)" strokeLinecap="round" />
+          <path data-route-trace d={wire.path} stroke="#e58248" strokeWidth="5.5" strokeLinecap="round" className={styles.trace} />
           <path data-route-signal={wire.id} d={wire.path} stroke="#ffe0a8" strokeWidth="3" strokeLinecap="round" opacity="0" />
           <path d={wire.id === "local" ? "M410 73h20" : "M410 247h20"} stroke="#262722" strokeWidth="10" strokeLinecap="round" />
           <path d={wire.id === "local" ? "M410 73h20" : "M410 247h20"} stroke="#a79f89" strokeWidth="7" strokeDasharray="3 2" />
@@ -85,6 +86,14 @@ export default function Models() {
     const panel = root.current;
     if (!panel) return;
     const media = gsap.matchMedia();
+    media.add("(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)", () => {
+      const board = panel.querySelector<HTMLElement>("[data-routing-figure]");
+      if (!board) return;
+      board.dataset.tracing = "";
+      gsap.fromTo("[data-route-trace]", { drawSVG: "0%" }, { drawSVG: "100%", ease: "none",
+        scrollTrigger: { trigger: board, start: "top 86%", end: "center 57%", scrub: .25 } });
+      return () => { delete board.dataset.tracing; };
+    });
     media.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from("[data-model-title]", { y: -12, duration: .65, clearProps: "transform",
         scrollTrigger: { trigger: panel, start: "top 85%", once: true } });
@@ -112,29 +121,29 @@ export default function Models() {
       <div className="bs-container">
         <div className={styles.intro} data-model-title>
           <h2 id="bs-models-title">Choose where the model runs.</h2>
-          <p>Buildspool’s planned model support gives you two ways to run a brief. Compare what travels and what each route costs.</p>
+          <p>With a local model, your brief stays on your computer. With a hosted model, you choose the provider and use your own key.</p>
         </div>
         <div className={styles.rig}>
           <div className={styles.choice}>
             <fieldset className={styles.options}>
               <legend>Model route</legend>
-              <label><input type="radio" name="bs-model-route" value="local" defaultChecked /><span data-route-knob aria-hidden="true" />Local model</label>
-              <label><input type="radio" name="bs-model-route" value="hosted" /><span data-route-knob aria-hidden="true" />Hosted model</label>
+              <label><input type="radio" name="bs-model-route" value="local" aria-controls="bs-local-route" defaultChecked /><span data-route-knob aria-hidden="true" />Local model</label>
+              <label><input type="radio" name="bs-model-route" value="hosted" aria-controls="bs-hosted-route" /><span data-route-knob aria-hidden="true" />Hosted model</label>
             </fieldset>
-            <div className={`${styles.sheet} ${styles.localSheet}`}>
+            <div id="bs-local-route" className={`${styles.sheet} ${styles.localSheet}`}>
               <h3>On your machine.</h3>
               <dl><dt>Prompt destination</dt><dd>A compatible model running on your own computer.</dd>
                 <dt>What you pay for</dt><dd>Your hardware and electricity. This route has no model-provider fee.</dd></dl>
             </div>
-            <div className={`${styles.sheet} ${styles.hostSheet}`}>
+            <div id="bs-hosted-route" className={`${styles.sheet} ${styles.hostSheet}`}>
               <h3>With your provider.</h3>
               <dl><dt>Prompt destination</dt><dd>The model service you select. Your brief goes to that provider with your own API key.</dd>
                 <dt>What you pay for</dt><dd>The provider bills usage to your account under its own rates.</dd></dl>
             </div>
           </div>
-          <figure className={styles.figure}>
+          <figure className={styles.figure} data-routing-figure>
             <Patchboard />
-            <figcaption>Model routing study. The walkthrough runs entirely in your browser using written examples.</figcaption>
+            <figcaption>Planned model connections. The walkthrough uses local examples and sends no prompts.</figcaption>
           </figure>
         </div>
       </div>

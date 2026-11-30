@@ -8,8 +8,8 @@ import "@/styles/elite.css";
 import "./globals.css";
 
 // Latin webfonts distributed by Fontsource under the licenses in ./fonts.
-const youngSerif = localFont({ src: "./fonts/young-serif.woff2", weight: "400", variable: "--font-display", display: "swap" });
-const publicSans = localFont({ src: "./fonts/public-sans.woff2", weight: "100 900", variable: "--font-body", display: "swap" });
+const youngSerif = localFont({ src: "./fonts/young-serif.woff2", weight: "400", variable: "--font-display", display: "swap", preload: false });
+const publicSans = localFont({ src: "./fonts/public-sans.woff2", weight: "100 900", variable: "--font-body", display: "swap", preload: false });
 export const metadata: Metadata = { metadataBase: new URL(siteOrigin) };
 export const viewport: Viewport = { themeColor: "#f6f1e7" };
 

@@ -1,43 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useRef } from "react";
 import type { KeyboardEvent } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { buildSample, filename, getStarter, sampleUrl, starters } from "@/lib/buildspool/samples";
-import type { SampleBrief, StarterId } from "@/lib/buildspool/samples";
+import { sampleUrl, starters, type StarterId } from "@/lib/buildspool/samples";
+import { useProject } from "@/lib/buildspool/ProjectContext";
 import styles from "./Workshop.module.css";
 
 const tabs = ["Preview", "Source"] as const;
-type View = typeof tabs[number];
 
 export default function Walkthrough() {
   const root = useRef<HTMLElement>(null);
   const tabGroup = useRef<HTMLDivElement>(null);
-  const codeStatus = useRef<HTMLSpanElement>(null);
-  const [selected, setSelected] = useState<StarterId>("studio");
-  const [drafts, setDrafts] = useState<Partial<Record<StarterId, SampleBrief>>>({});
-  const [view, setView] = useState<View>("Preview");
-  const [ready, setReady] = useState(false);
-  const starter = getStarter(selected)!;
-  const brief = drafts[selected] ?? starter.brief;
-  const html = useMemo(() => buildSample(starter, brief), [starter, brief]);
-  const byteCount = useMemo(() => new TextEncoder().encode(html).byteLength, [html]);
-
-  useEffect(() => {
-    const readLocation = () => {
-      const requested = getStarter(new URLSearchParams(window.location.search).get("starter"));
-      setSelected(requested?.id ?? "studio");
-      setView("Preview");
-    };
-    readLocation();
-    setReady(true);
-    window.addEventListener("popstate", readLocation);
-    window.addEventListener("buildspool:open-starter", readLocation);
-    return () => {
-      window.removeEventListener("popstate", readLocation);
-      window.removeEventListener("buildspool:open-starter", readLocation);
-    };
-  }, []);
+  const {
+    starter, brief, fileName, displayName, html, byteCount, ready, view, setView, change, selectStarter, downloadCurrent,
+  } = useProject();
 
   useGSAP(() => {
     const media = gsap.matchMedia();
@@ -55,23 +32,12 @@ export default function Walkthrough() {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const currentPanel = root.current?.querySelector('[role="tabpanel"]:not([hidden])');
       if (currentPanel) gsap.from(currentPanel, { y: 5, duration: .24, clearProps: "transform" });
-      // A short T7 code-label reveal leaves the source itself selectable.
-      const status = codeStatus.current;
-      if (view === "Source" && status) {
-        const text = "index.html";
-        const cursor = { count: 0 };
-        gsap.to(cursor, { count: text.length, duration: .25, ease: "none",
-          onUpdate: () => { status.textContent = text.slice(0, Math.round(cursor.count)); },
-          onComplete: () => { status.textContent = text; },
-        });
-      }
     });
     return () => media.revert();
-  }, { scope: root, dependencies: [selected, view], revertOnUpdate: true });
+  }, { scope: root, dependencies: [starter.id, view], revertOnUpdate: true });
 
-  function change(field: keyof SampleBrief, value: string) {
-    setDrafts(current => ({ ...current, [selected]: { ...(current[selected] ?? starter.brief), [field]: value } }));
-  }
+  // An in-place srcdoc navigation adds an iframe entry to the page's Back history.
+  const previewKey = JSON.stringify([starter.id, brief.name, brief.headline, brief.description]);
 
   function moveTab(event: KeyboardEvent<HTMLButtonElement>) {
     if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
@@ -79,19 +45,6 @@ export default function Walkthrough() {
     const next = event.key === "Home" ? 0 : event.key === "End" ? 1 : (tabs.indexOf(view) + 1) % 2;
     setView(tabs[next]);
     tabGroup.current?.querySelectorAll<HTMLButtonElement>("button")[next]?.focus();
-  }
-
-  function downloadCurrent(event: React.MouseEvent<HTMLAnchorElement>) {
-    if (!ready || !drafts[selected]) return;
-    event.preventDefault();
-    const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename(brief.name.trim() || starter.brief.name);
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
   return (
@@ -110,7 +63,7 @@ export default function Walkthrough() {
             <fieldset className={styles.briefForm} disabled={!ready}>
               <legend>Project brief</legend>
               <label htmlFor="bs-starter">Starter</label>
-              <select id="bs-starter" value={selected} onChange={e => { setSelected(e.target.value as StarterId); }}>
+              <select id="bs-starter" value={starter.id} onChange={e => selectStarter(e.target.value as StarterId)}>
                 {starters.map(item => <option key={item.id} value={item.id}>{item.type} · {item.brief.name}</option>)}
               </select>
               <label htmlFor="bs-name">Project name</label>
@@ -122,16 +75,16 @@ export default function Walkthrough() {
             </fieldset>
             <div className={styles.output}>
               <div className={styles.outputBar}>
-                <div className={styles.viewTabs} role="tablist" aria-label="Walkthrough output" ref={tabGroup}>
+                <div className={styles.viewTabs} data-view={view} role="tablist" aria-label="Walkthrough output" ref={tabGroup}>
                   {tabs.map(tab => <button type="button" key={tab} id={`bs-tab-${tab}`}
                     aria-controls={`bs-panel-${tab}`} role="tab" aria-selected={view === tab}
                     tabIndex={view === tab ? 0 : -1} disabled={!ready && tab !== "Preview"}
                     onKeyDown={moveTab} onClick={() => setView(tab)}>{tab}</button>)}
                 </div>
-                <span aria-hidden="true" ref={codeStatus} className={styles.fileLabel}>index.html</span>
+                <span className={styles.fileLabel} title={fileName}>{fileName}</span>
               </div>
               <div id="bs-panel-Preview" className={styles.panel} role="tabpanel" aria-labelledby="bs-tab-Preview" hidden={view !== "Preview"}>
-                <iframe title={`${brief.name.trim() || starter.brief.name} website preview`} sandbox="" srcDoc={html} data-lenis-prevent="" />
+                <iframe key={previewKey} title={`${displayName} website preview`} sandbox="" srcDoc={html} data-lenis-prevent="" />
               </div>
               <div id="bs-panel-Source" className={styles.panel} role="tabpanel" aria-labelledby="bs-tab-Source" hidden={view !== "Source"}>
                 {view === "Source" && <pre tabIndex={0} aria-label="Exported HTML source" data-lenis-prevent=""><code>{html}</code></pre>}
@@ -139,9 +92,9 @@ export default function Walkthrough() {
             </div>
           </div>
           <div className={styles.workFooter}>
-            <span className={styles.fileInfo}><span aria-hidden="true">⌁</span> <span>{filename(brief.name.trim() || starter.brief.name)}</span><span className={styles.size}>{(byteCount / 1024).toFixed(1)} KiB</span></span>
-            <a className={styles.download} href={sampleUrl(selected)}
-              download={filename(brief.name.trim() || starter.brief.name)} onClick={downloadCurrent}>Download HTML
+            <span className={styles.fileInfo}><span aria-hidden="true">⌁</span> <span>{fileName}</span><span className={styles.size}>{(byteCount / 1024).toFixed(1)} KiB</span></span>
+            <a className={styles.download} href={sampleUrl(starter.id)}
+              download={fileName} onClick={downloadCurrent}>Download HTML
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4" /></svg>
             </a>
           </div>

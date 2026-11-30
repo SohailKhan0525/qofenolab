@@ -1,27 +1,16 @@
 "use client";
 
-import { useRef, type MouseEvent } from "react";
+import { useRef } from "react";
+import { useProject } from "@/lib/buildspool/ProjectContext";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { sampleArt } from "@/lib/buildspool/art";
-import { sampleUrl, starters, type StarterId } from "@/lib/buildspool/samples";
+import { filename, sampleUrl, starters } from "@/lib/buildspool/samples";
+import { Arrow } from "@/app/labs/buildspool/Mark";
 import styles from "./Workshop.module.css";
-
-function startHere(event: MouseEvent<HTMLAnchorElement>, starter: StarterId) {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-  const target = document.getElementById("walkthrough");
-  if (!target) return;
-  event.preventDefault();
-  const url = new URL(window.location.href);
-  url.searchParams.set("starter", starter);
-  url.hash = "walkthrough";
-  if (url.href !== window.location.href) window.history.pushState(window.history.state, "", url);
-  window.dispatchEvent(new Event("buildspool:open-starter"));
-  target.scrollIntoView({ block: "start" });
-  document.getElementById("bs-starter")?.focus({ preventScroll: true });
-}
 
 export default function Starters() {
   const root = useRef<HTMLElement>(null);
+  const { ready, selectStarter } = useProject();
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -48,9 +37,16 @@ export default function Starters() {
             <h3>{starter.brief.name}</h3>
             <p>{starter.use}</p>
             <div className={styles.starterFooter}>
-              <a className={styles.useLink} href={`?starter=${starter.id}#walkthrough`}
-                aria-label={`Use this starter: ${starter.brief.name}`} onClick={e => startHere(e, starter.id)}>
-                Use this starter <span aria-hidden="true">↗</span>
+              <a className={styles.useLink} href={ready ? `?starter=${starter.id}#walkthrough` : sampleUrl(starter.id)}
+                download={ready ? undefined : filename(starter.brief.name)}
+                aria-label={`${ready ? "Use this starter" : "Download starter"}: ${starter.brief.name}`} onClick={event => {
+                  if (!ready || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                  event.preventDefault();
+                  selectStarter(starter.id);
+                  document.getElementById("walkthrough")?.scrollIntoView({ block: "start" });
+                  document.getElementById("bs-starter")?.focus({ preventScroll: true });
+                }}>
+                {ready ? "Use this starter" : "Download starter"} <Arrow direction={ready ? "up-right" : "down"} />
               </a>
               <a className={styles.sampleLink} href={sampleUrl(starter.id)} aria-label={`Open example: ${starter.brief.name}`}>Open example</a>
             </div>
