@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SailCover, DayframeCover, EliteCraftCover, CraftCover } from "@/illustrations/LabCovers";
+import { BuildspoolCover } from "@/illustrations/BuildspoolReel";
 import QofenoOptic from "@/illustrations/QofenoOptic";
 import { siteOrigin } from "@/lib/urls";
 import styles from "./directory.module.css";
@@ -14,6 +15,11 @@ export const metadata: Metadata = {
 };
 
 const labs = [
+  {
+    slug: "buildspool", name: "Buildspool", category: "AI site builder",
+    description: "Shape a starter around your own brief and take home an editable website. Explore the proposed $19 lifetime license.",
+    cover: <BuildspoolCover />,
+  },
   {
     slug: "sailboat", name: "Under Sail", category: "Interactive 3D",
     description: "Orbit a pirate ship as it cuts through a rolling sea at sunset.",

@@ -9,6 +9,7 @@ Qofeno Lab is a collection of interactive browser projects. The home page is a d
 | Qofeno | Explore three scripted conversations for an AI assistant in development and follow its launch feed. | [Open Qofeno](https://qofeno.vercel.app/labs/qofeno/) |
 | Qofeno Orbit | Inspect scoped skill packs, deterministic pre-commit gates, and a live runtime sizer for coding agents. | [Open Qofeno Orbit](https://qofeno.vercel.app/labs/elite-web-craft/) |
 | Elite Web Craft | Roll a palette, type pairing and hero from a seed, and see how the skill's lint gate holds a Next.js build. | [Open Elite Web Craft](https://qofeno.vercel.app/labs/craft/) |
+| Buildspool | Customize a website starter, inspect its source and export it. Explore the proposed $19 lifetime license. | [Open Buildspool](https://qofeno.vercel.app/labs/buildspool/) |
 
 ## Develop locally
 
