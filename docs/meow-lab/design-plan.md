@@ -17,7 +17,7 @@ New route: `/labs/meow-lab/`. Existing labs retain their routes; the directory g
 
 ## Art direction
 
-A generous, nearly white studio surface with dark forest typography and a bright lime credit-mint object. A precise cat-ear mark gives Meow Lab its character without making the page childish. Use the repository's locally licensed Schibsted Grotesk if available; otherwise Public Sans. Strong type scale, restrained rules, one outlined grant number and varied editorial layouts create rhythm. Lime expresses the grant, orange appears only in the supplied YC-backing identifier. Avoid generic dark dashboards, unrelated orbs, repetitive bento layouts and fake customer proof.
+A generous, nearly white studio surface with dark forest typography and a bright lime credit-mint object. A precise cat-ear mark gives Meow Lab its character without making the page childish. Use the repository's locally bundled Public Sans. Strong type scale, restrained rules, one oversized grant number and varied editorial layouts create rhythm. Lime expresses the grant, orange appears only in the supplied YC-backing identifier. Avoid generic dark dashboards, unrelated orbs, repetitive bento layouts and fake customer proof.
 
 Hero: asymmetrical type-left, code-minted credit-object right. Secondary sections alternate broad statements, compact ruled lists, a split process, and a deep-green usage spread. Mobile uses a vertical reading order, smaller art and no pinning.
 

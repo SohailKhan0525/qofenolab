@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "status": "implemented",
+  "framework": "nextjs",
+  "verification": {
+    "status": "desktop-browser-verified-with-limits",
+    "basis": "Real cloud Chrome observations are recorded in docs/meow-lab/verification.md. Narrow viewport, reduced-motion preference switching, and internal ScrollTrigger counts were not exposed by the browser controls and are not claimed as runtime-tested.",
+    "evidence_file": "docs/meow-lab/verification.md"
+  },
+  "implementation_notes": [
+    "Server-rendered copy and SVGs are complete and visible before JavaScript. Start states describe GSAP tween states, not hidden initial CSS.",
+    "MeowMotion uses scoped useGSAP and matchMedia cleanup. Reduced-motion preference skips animations and restores the complete static composition.",
+    "Page choreography excludes illustration descendants and interactive elements. Each illustration owns its own scoped finite timeline.",
+    "Scroll-linked sequences use native document scrolling with no pinning, wheel handlers, or scroll interception in MeowMotion.",
+    "The grant stays numerically 1,000,000 throughout; its scale treatment is not a counter, usage reading, or monetary claim."
+  ],
+  "routes": [
+    {
+      "path": "/labs/meow-lab/",
+      "kind": "marketing",
+      "sections": [
+        {
+          "id": "meow-hero",
+          "purpose": "Introduce Meow Lab and the domain-to-AI-credit proposition; direct visitors to eligibility or the process.",
+          "selector": "#meow-hero",
+          "engine": "gsap",
+          "recipe": "M049 Hero editorial entrance, adapted to shallow headline alignment without concealing copy",
+          "family": "editorial-entrance",
+          "trigger": "Initial client setup; timeline meow-hero-editorial runs once per media setup.",
+          "start_state": "Headline spans begin at yPercent 16 and rotation -0.65 degrees; the backing label begins 10px left. All remain visible.",
+          "end_state": "Three headline spans align to their natural baseline with a 0.09s stagger; the backing label returns to its natural position. Timeline length is 1.21s for three lines.",
+          "scroll_linked": false,
+          "animation_source": "src/components/meow/MeowMotion.tsx",
+          "mobile": "Below 48rem, headline travel is yPercent 9 with no rotation; label travel is 5px. CTAs stay fixed and usable.",
+          "reduced_motion": "Complete static heading and backing label; no entrance animation.",
+          "runtime_evidence": [
+            "docs/meow-lab/verification.md"
+          ]
+        },
+        {
+          "id": "meow-grant",
+          "purpose": "Make the approved grant amount explicit: 1,000,000 AI credits, conditional on review.",
+          "selector": "#meow-grant",
+          "engine": "gsap",
+          "recipe": "M042 Typographic alignment proof with M081 Section divider drafting, adapted to the supplied grant figure",
+          "family": "metric-emphasis",
+          "trigger": "ScrollTrigger meow-grant-scale; section top at 85% of the viewport through section center at 60%; scrub true.",
+          "start_state": "The grant figure begins at scale 0.9 and rotation -1.5 degrees, anchored left-bottom. Its decorative rule begins at scaleX 0.15.",
+          "end_state": "The unchanged grant figure reaches its natural size and alignment; the rule reaches full width with linear scroll progress.",
+          "scroll_linked": true,
+          "animation_source": "src/components/meow/MeowMotion.tsx",
+          "mobile": "Below 48rem, the figure begins at scale 0.96 with no rotation; the same short scroll interval controls the rule.",
+          "reduced_motion": "Full-size grant figure and full-width rule, with all conditions readable.",
+          "runtime_evidence": [
+            "docs/meow-lab/verification.md"
+          ]
+        },
+        {
+          "id": "meow-eligibility",
+          "purpose": "Explain the three application prerequisites: registered domain, its owner, and an idea to explore.",
+          "selector": "#meow-eligibility",
+          "engine": "gsap",
+          "recipe": "M010 Assembly from primitives, adapted to three confirmation marks",
+          "family": "confirmation-mark-assembly",
+          "trigger": "ScrollTrigger meow-eligibility-confirm; section top reaches 76% of the viewport; once true.",
+          "start_state": "Decorative check containers begin at scale 0.65 and rotation -35 degrees. Criterion text remains stationary.",
+          "end_state": "Three checks settle into place with back.out(1.15), 0.7s duration and 0.12s stagger.",
+          "scroll_linked": false,
+          "animation_source": "src/components/meow/MeowMotion.tsx",
+          "mobile": "The same small confirmation marks animate without moving the content or changing document flow.",
+          "reduced_motion": "All checks and complete criterion text are present in their final positions.",
+          "runtime_evidence": [
+            "docs/meow-lab/verification.md"
+          ]
+        },
+        {
+          "id": "meow-process",
+          "purpose": "Explain the sequence of preparation, individual human review, and credits after approval.",
+          "selector": "#meow-process",
+          "engine": "gsap",
+          "recipe": "M006 Process spine",
+          "family": "scroll-process-spine",
+          "trigger": "meow-process-spine scrubs from section top at 68% to section bottom at 65%; each meow-process-stage-N marker scrubs from its row top at 78% to 43%.",
+          "start_state": "The decorative vertical rail begins at scaleY 0 from its top; numbered marks begin at scale 0.55 and rotation -45 degrees. Every stage description is already visible.",
+          "end_state": "The rail extends through the three stages and each number reaches its natural size and alignment as the visitor reads.",
+          "scroll_linked": true,
+          "animation_source": "src/components/meow/MeowMotion.tsx",
+          "mobile": "The same document-flow vertical sequence runs without pinning or horizontal travel; content remains scrollable in one column.",
+          "reduced_motion": "Full vertical rail, final stage marks, and all three stage descriptions remain visible.",
+          "runtime_evidence": [
+            "docs/meow-lab/verification.md"
+          ]
+        },
+        {
+          "id": "meow-possibilities",
+          "purpose": "Show concrete ways to use the grant: prototype a product, try a workflow, or investigate an idea.",
+          "selector": "#meow-possibilities",
+          "engine": "gsap",
+          "recipe": "M032 Split composition convergence, adapted to alternating example rows",
+          "family": "scroll-composition-alignment",
+          "trigger": "ScrollTrigger meow-possibilities-align; section top at 85% through section center at 65%; scrub true.",
+          "start_state": "The three noninteractive example rows begin at alternating -22px/+22px y offsets and -1.6/+1.6 degrees rotation. Their text remains visible.",
+          "end_state": "Rows converge onto their natural aligned layout with linear scroll progress.",
+          "scroll_linked": true,
+          "animation_source": "src/components/meow/MeowMotion.tsx",
+          "mobile": "Below 48rem, alternating travel falls to 6px and rotation is removed.",
+          "reduced_motion": "All examples remain aligned in the final layout; no scroll-driven movement.",
+          "runtime_evidence": [
+            "docs/meow-lab/verification.md"
+          ]
+        },
+        {
+          "id": "meow-review",
+          "purpose": "Set expectations for a human review and explain the domain, idea, and contact details to prepare.",
+          "selector": "#meow-review",
+          "engine": "gsap",
+          "recipe": "M016 Schematic drafting with M034 Comparison row spotlight, adapted to inspection rules",
+          "family": "scroll-inspection-rules",
+          "trigger": "ScrollTrigger meow-review-inspection; section top at 70% through section bottom at 67%; scrub true.",
+          "start_state": "Three decorative review rules begin at scaleX 0, anchored to the left. All review labels and descriptions stay still.",
+          "end_state": "Rules reach full width in sequence, using a 0.3 relative stagger and linear scroll mapping.",
+          "scroll_linked": true,
+          "animation_source": "src/components/meow/MeowMotion.tsx",
+          "mobile": "Only rules animate; review copy and the independently animated illustration keep their responsive layout.",
+          "reduced_motion": "Full-width review rules with all labels and descriptions visible.",
+          "runtime_evidence": [
+            "docs/meow-lab/verification.md"
+          ]
+        },
+        {
+          "id": "meow-questions",
+          "purpose": "Resolve questions about eligibility, approval, credits, model availability, and how to prepare.",
+          "selector": "#meow-questions",
+          "engine": "gsap",
+          "recipe": "M081 Section divider drafting",
+          "family": "divider-drafting",
+          "trigger": "ScrollTrigger meow-questions-drafting; section top reaches 80% of the viewport; once true.",
+          "start_state": "Decorative question rules begin at scaleX 0.12, anchored left. Native details/summary controls remain still and operable.",
+          "end_state": "Rules draw to their full width over 0.8s with a 0.07s stagger and power2.out easing.",
+          "scroll_linked": false,
+          "animation_source": "src/components/meow/MeowMotion.tsx",
+          "mobile": "The same divider-only treatment preserves native disclosure interaction; disclosure toggles schedule a ScrollTrigger refresh.",
+          "reduced_motion": "Full-width rules and native disclosures operate without animated movement.",
+          "runtime_evidence": [
+            "docs/meow-lab/verification.md"
+          ]
+        },
+        {
+          "id": "meow-apply",
+          "purpose": "Offer a useful next step: download the application preparation checklist from this landing page.",
+          "selector": "#meow-apply",
+          "engine": "gsap",
+          "recipe": "M048 Final action framing with M042 Typographic alignment proof",
+          "family": "typographic-unfold",
+          "trigger": "Timeline and ScrollTrigger meow-apply-unfold; section top reaches 82% of the viewport; once true.",
+          "start_state": "Two heading lines begin 18px below natural position with rotationX 10 degrees and perspective 700; decorative rule begins at scaleX 0.1. The actual download action is not animated.",
+          "end_state": "Heading lines settle with a 0.09s stagger and the rule reaches full width. The complete timeline lasts 1.1s.",
+          "scroll_linked": false,
+          "animation_source": "src/components/meow/MeowMotion.tsx",
+          "mobile": "Below 48rem, heading travel falls to 8px and rotationX is removed; the download target remains stationary.",
+          "reduced_motion": "Complete static closing heading, full rule, and functional download action.",
+          "runtime_evidence": [
+            "docs/meow-lab/verification.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "meow-credit-mint",
+      "source": "src/components/meow/MeowIllustrations.tsx",
+      "selector": "[data-illustration='meow-credit-mint']",
+      "component": "HeroMint",
+      "description": "An original SVG domain ticket connects by a drawn path to stacked credit discs and a cat-engraved top disc. Ticket placement, disc assembly, small stars, and caption settle in a finite sequence. The surrounding copy explains that approval is required; the drawing is illustrative, not a live credit status.",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 3.95,
+      "duration_basis": "Final caption tween starts at 3.35s and lasts 0.6s; all preceding tweens finish earlier.",
+      "trigger": "The illustration top reaches 88% of the viewport; ScrollTrigger once true and a played ref prevent replay after playback begins.",
+      "reduced_motion": "Complete SVG ticket, connector, credit stack, stars, and caption with no motion. SVG is decorative and aria-hidden; the adjacent text carries the proposition."
+    },
+    {
+      "id": "domain-ownership",
+      "source": "src/components/meow/MeowIllustrations.tsx",
+      "selector": "[data-illustration='domain-ownership']",
+      "component": "DomainSeal",
+      "description": "An SVG ownership document settles into place, its document strokes draw, and a lime check seal aligns. The generic your-domain.com label illustrates the required registered domain.",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 1.8,
+      "duration_basis": "The seal tween starts at 0.8s and lasts 1.0s.",
+      "trigger": "The illustration top reaches 88% of the viewport; plays once without user controls.",
+      "reduced_motion": "Complete ownership document and seal remain static; eligibility is stated in adjacent semantic text."
+    },
+    {
+      "id": "credit-possibilities",
+      "source": "src/components/meow/MeowIllustrations.tsx",
+      "selector": "[data-illustration='credit-possibilities']",
+      "component": "UsageBranches",
+      "description": "A central 1M credit disc sends three drawn SVG connector branches toward labeled Build, Explore, and Create symbols. The symbols align after the connectors begin drawing; this illustrates uses rather than model pricing or actual balances.",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 2.25,
+      "duration_basis": "Three result groups start at 1.2s with 0.15s stagger and 0.75s duration: 1.2 + 0.3 + 0.75 = 2.25s.",
+      "trigger": "The illustration top reaches 88% of the viewport; plays once without user controls.",
+      "reduced_motion": "Full source disc, all connector branches, result symbols, and labels remain static; use cases are repeated in adjacent semantic text."
+    },
+    {
+      "id": "human-review",
+      "source": "src/components/meow/MeowIllustrations.tsx",
+      "selector": "[data-illustration='human-review']",
+      "component": "ReviewStack",
+      "description": "Three SVG sheets settle into a stack, checklist marks draw beside the domain, idea, and human-review labels, and a cat seal aligns. This depicts the review concept and does not represent a completed application or approval result.",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 2.1,
+      "duration_basis": "The seal tween starts at 1.25s and lasts 0.85s; the sheet and checklist tweens finish earlier.",
+      "trigger": "The illustration top reaches 88% of the viewport; plays once without user controls.",
+      "reduced_motion": "Complete document stack, checklist, and cat seal remain static; adjacent text explains the actual human-review process."
+    }
+  ]
+}
