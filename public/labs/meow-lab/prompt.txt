@@ -1,0 +1,5 @@
+Build a new startup landing page using the completed Code First Websites skill package. Read documentation before implementation. Use the existing qofenolab repository, add a new URL, and push to main.
+
+Product brief supplied by the user: Meow Lab offers 1,000,000 AI credits to approved applicants who have a registered domain. The founder reviews applications. Credits can be used with AI models. The user says the startup is backed by Y Combinator.
+
+Scope clarification: only a landing page is needed. No application email address, live form endpoint, pricing, provider roster or review deadline was supplied. Build an honest informational landing page with working navigation and a downloadable preparation checklist.

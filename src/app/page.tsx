@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SailCover, DayframeCover, EliteCraftCover, CraftCover } from "@/illustrations/LabCovers";
 import { BuildspoolCover } from "@/illustrations/BuildspoolReel";
+import { MeowCover } from "@/components/meow/MeowCover";
 import QofenoOptic from "@/illustrations/QofenoOptic";
 import { siteOrigin } from "@/lib/urls";
 import styles from "./directory.module.css";
@@ -15,6 +16,11 @@ export const metadata: Metadata = {
 };
 
 const labs = [
+  {
+    slug: "meow-lab", name: "Meow Lab", category: "AI credit program",
+    description: "A registered domain. A human review. One million AI credits for approved applicants to explore their next idea.",
+    cover: <MeowCover />,
+  },
   {
     slug: "buildspool", name: "Buildspool", category: "AI site builder",
     description: "Shape a starter around your own brief and take home an editable website. Explore the proposed $19 lifetime license.",

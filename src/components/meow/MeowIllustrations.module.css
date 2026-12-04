@@ -1,0 +1,110 @@
+.heroArt {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  color: #16251e;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.drawing text {
+  font-family: inherit;
+}
+
+.smallArt {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.usageArt {
+  width: 100%;
+  max-width: 660px;
+  margin-inline: auto;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.rimText {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 2.1px;
+}
+
+.million {
+  font-size: 95px;
+  font-weight: 750;
+  letter-spacing: -8px;
+}
+
+.creditText {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 3.1px;
+}
+
+.ticketOverline {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.7px;
+}
+
+.ticketName {
+  font-size: 24px;
+  font-weight: 550;
+  letter-spacing: -1px;
+}
+
+.ticketTld {
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.artCaption {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+}
+
+.smallLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.domainName {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -1.1px;
+}
+
+.sourceMillion {
+  font-size: 47px;
+  font-weight: 650;
+  letter-spacing: -3px;
+}
+
+.branchLabel {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -.3px;
+}
+
+.reviewLabel {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .heroArt { max-width: 530px; }
+  .smallArt { max-width: 440px; }
+}

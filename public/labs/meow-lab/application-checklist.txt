@@ -1,0 +1,21 @@
+MEOW LAB — APPLICATION PREPARATION CHECKLIST
+
+Program: approved applicants receive 1,000,000 AI credits.
+Eligibility: you own a registered domain. Applications are reviewed by a person.
+
+Prepare these details:
+[ ] Your registered domain name
+[ ] Your name and a contact email you can access
+[ ] A short description of what you want to build or explore with AI
+[ ] Information that can help you demonstrate domain ownership if requested
+
+Keep these questions in mind:
+- Which model options are available when the grant is approved?
+- How are credits charged for each model?
+- Do any expiration dates or other terms apply?
+
+Registration alone does not guarantee approval. Credits are a usage allowance,
+not cash. No fixed token equivalence or grant expiration is stated here.
+
+This landing page does not collect applications or personal data. This document
+helps you prepare; downloading it does not submit an application.

@@ -4,6 +4,7 @@ Qofeno Lab is a collection of interactive browser projects. The home page is a d
 
 | Project | What to try | URL |
 | --- | --- | --- |
+| Meow Lab | Explore the domain-owner AI credit program, review process and application checklist. | [Open Meow Lab](https://qofeno.vercel.app/labs/meow-lab/) |
 | Under Sail | Orbit a Three.js pirate ship on a sunset ocean. Its standalone HTML also runs offline. | [Open Under Sail](https://qofeno.vercel.app/labs/sailboat/) |
 | Dayframe | Plan a photo shoot around natural light. | [Open Dayframe](https://qofeno.vercel.app/labs/skill/) |
 | Qofeno | Explore three scripted conversations for an AI assistant in development and follow its launch feed. | [Open Qofeno](https://qofeno.vercel.app/labs/qofeno/) |
@@ -31,5 +32,11 @@ Open `http://localhost:3000/`. For a production check, run `npm run lint`, `npm 
 ## Qofeno AI
 
 The Next.js App Router serves the Qofeno page. Its code-drawn lens, sample conversations, and room comparison use Young Serif, Public Sans, and scoped GSAP animation. The examples run in the browser. Add release entries to `public/labs/qofeno/updates.xml` to publish them to the launch feed.
+
+## Meow Lab
+
+An eight-section Next.js landing page built from the completed `build-code-first-websites` package. Original SVG illustrations explain domain ownership, review and the credit grant; scoped GSAP animates every section. Reduced-motion users get complete static illustrations and native scrolling. The page provides a downloadable preparation checklist and does not collect applications. No inbox or backend is configured.
+
+The YC-backing statement is user-supplied brand copy. Model availability, credit conversion, expiry and approval timing are intentionally unspecified. See [design plan](docs/meow-lab/design-plan.md), [prompt](public/labs/meow-lab/prompt.txt) and [package provenance](docs/meow-lab/provenance.md).
 
 The Under Sail prompt, Dayframe skill, and Qofeno brief are kept with the individual labs. [Under Sail prompt](public/labs/sailboat/prompt.txt) · [Dayframe skill](public/labs/skill/skill.txt) · [Qofeno prompt](public/labs/qofeno/prompt.txt) · [Qofeno skill](public/labs/qofeno/skill.txt) · [Qofeno Orbit prompt](public/labs/elite-web-craft/prompt.txt) · [Qofeno Orbit skill](public/labs/elite-web-craft/skill.txt) · [Elite Web Craft prompt](public/labs/craft/prompt.txt) · [Elite Web Craft skill](public/labs/craft/skill.txt)
