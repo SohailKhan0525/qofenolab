@@ -4,6 +4,7 @@ Qofeno Lab is a collection of interactive browser projects. The home page is a d
 
 | Project | What to try | URL |
 | --- | --- | --- |
+| Idea Field | Make and test a small creative idea, then download the card. | [Open Idea Field](https://qofeno.vercel.app/labs/idea-field/) |
 | Meow Lab | Explore the domain-owner AI credit program, review process and application checklist. | [Open Meow Lab](https://qofeno.vercel.app/labs/meow-lab/) |
 | Under Sail | Orbit a Three.js pirate ship on a sunset ocean. Its standalone HTML also runs offline. | [Open Under Sail](https://qofeno.vercel.app/labs/sailboat/) |
 | Dayframe | Plan a photo shoot around natural light. | [Open Dayframe](https://qofeno.vercel.app/labs/skill/) |
@@ -40,3 +41,7 @@ An eight-section Next.js landing page built from the completed `build-code-first
 The YC-backing statement is user-supplied brand copy. Model availability, credit conversion, expiry and approval timing are intentionally unspecified. See [design plan](docs/meow-lab/design-plan.md), [prompt](public/labs/meow-lab/prompt.txt) and [package provenance](docs/meow-lab/provenance.md).
 
 The Under Sail prompt, Dayframe skill, and Qofeno brief are kept with the individual labs. [Under Sail prompt](public/labs/sailboat/prompt.txt) · [Dayframe skill](public/labs/skill/skill.txt) · [Qofeno prompt](public/labs/qofeno/prompt.txt) · [Qofeno skill](public/labs/qofeno/skill.txt) · [Qofeno Orbit prompt](public/labs/elite-web-craft/prompt.txt) · [Qofeno Orbit skill](public/labs/elite-web-craft/skill.txt) · [Elite Web Craft prompt](public/labs/craft/prompt.txt) · [Elite Web Craft skill](public/labs/craft/skill.txt)
+
+## Idea Field
+
+A free, eight-section Next.js lab for students. All eight illustrations are original SVG with scoped GSAP; the controls sit outside the artwork. The challenge is session-only and has no sign-up, timer or submission. [Design and verification plan](docs/idea-field/design-plan.md) · [Skill provenance](public/labs/idea-field/skill.txt).

@@ -1,0 +1,57 @@
+"use client";
+
+import { useRef, type ReactNode } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+
+export function FieldMotion({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    const sections = root.current?.querySelectorAll<HTMLElement>("[data-field-scene]") ?? [];
+    for (const section of sections) {
+      const scene = section.dataset.fieldScene;
+      const ink = section.querySelector<SVGPathElement>("[data-field-ink]");
+      const signal = section.querySelector<SVGElement>("[data-field-signal]");
+      const parts = [...section.querySelectorAll<SVGGElement>("[data-field-part]")];
+      if (!ink || !signal) continue;
+      const scrub = scene === "combine" || scene === "test";
+      const timeline = gsap.timeline(scene === "seed" ? {} : {
+        scrollTrigger: {
+          id: "idea-field:" + scene,
+          trigger: section, start: "top 72%", end: "bottom 58%",
+          scrub: scrub ? 0.22 : false, once: !scrub,
+        },
+      });
+      if (scene === "seed") {
+        timeline.fromTo(parts, { y: 16, opacity: 0.48 }, { y: 0, opacity: 1, stagger: .13, duration: .48 }, 0)
+          .fromTo(ink, { strokeDasharray: "100", strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: .69, ease: "power2.inOut" }, .08);
+      } else if (scene === "observe") {
+        timeline.fromTo(parts, { x: -28, opacity: .42 }, { x: 0, opacity: 1, duration: .55 }, 0)
+          .fromTo(ink, { x: 27, opacity: .35 }, { x: 0, opacity: 1, duration: .43 }, .12);
+      } else if (scene === "combine") {
+        timeline.fromTo(parts, { x: (i) => i === 0 ? -23 : 24, y: (i) => i === 0 ? 9 : -10 }, { x: 0, y: 0, duration: .6, ease: "none" }, 0)
+          .fromTo(ink, { strokeDasharray: "100", strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: .8, ease: "none" }, .12);
+      } else if (scene === "constrain") {
+        timeline.fromTo(parts, { scaleX: 1.2, transformOrigin: "50% 50%" }, { scaleX: 1, stagger: .1, duration: .47 }, 0)
+          .fromTo(ink, { opacity: .25 }, { opacity: 1, duration: .31 }, .31);
+      } else if (scene === "test") {
+        timeline.fromTo(ink, { strokeDasharray: "100", strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: .8, ease: "none" }, 0)
+          .fromTo(parts, { y: 12, opacity: .2 }, { y: 0, opacity: 1, duration: .28, ease: "none" }, .32);
+      } else if (scene === "example") {
+        timeline.fromTo(parts, { y: 12, opacity: .25 }, { y: 0, opacity: 1, stagger: .17, duration: .45 }, 0)
+          .fromTo(ink, { strokeDasharray: "100", strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: .43 }, .27);
+      } else if (scene === "make") {
+        timeline.fromTo(parts, { y: 13, opacity: .55 }, { y: 0, opacity: 1, duration: .39 }, 0)
+          .fromTo(ink, { rotation: -16, transformOrigin: "0% 100%", y: 12 }, { rotation: 0, y: 0, duration: .53 }, .06);
+      } else {
+        timeline.fromTo(parts, { scaleY: .78, transformOrigin: "50% 10%" }, { scaleY: 1, duration: .54 }, 0)
+          .fromTo(ink, { x: -24, opacity: .38 }, { x: 0, opacity: 1, duration: .44 }, .1);
+      }
+      timeline.fromTo(signal, { opacity: .22, scale: .6, transformOrigin: "50% 50%" }, {
+        opacity: 1, scale: 1, duration: .24, ease: scrub ? "none" : "power2.out",
+      }, "-=.12");
+    }
+  }, { scope: root });
+
+  return <div ref={root}>{children}</div>;
+}

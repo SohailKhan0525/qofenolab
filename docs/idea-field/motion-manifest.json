@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "framework": "nextjs",
+  "scope_prefix": "/labs/idea-field/",
+  "routes": [
+    {
+      "path": "/",
+      "kind": "marketing",
+      "sections": [
+        {
+          "id": "start",
+          "purpose": "Answer why combine familiar things",
+          "selector": "#start",
+          "engine": "gsap",
+          "recipe": "M010 (adapted)",
+          "family": "art assembly",
+          "trigger": "automatic on mount",
+          "scroll_linked": false,
+          "start_state": "geometric planes offset; line staged",
+          "end_state": "resting full plate, line and marker",
+          "animation_source": "src/app/labs/idea-field/field-motion.tsx",
+          "mobile": "Narrative before code-drawn art, same finite or scroll-linked motion, no pinning.",
+          "runtime_evidence": [
+            "docs/idea-field/verification.md"
+          ]
+        },
+        {
+          "id": "observe",
+          "purpose": "Name a specific observed problem",
+          "selector": "#observe",
+          "engine": "gsap",
+          "recipe": "M092 (adapted)",
+          "family": "instrument sweep",
+          "trigger": "enters 72% viewport",
+          "scroll_linked": false,
+          "start_state": "crosshair and paired strokes displaced",
+          "end_state": "crosshair and strokes aligned",
+          "animation_source": "src/app/labs/idea-field/field-motion.tsx",
+          "mobile": "Narrative before code-drawn art, same finite or scroll-linked motion, no pinning.",
+          "runtime_evidence": [
+            "docs/idea-field/verification.md"
+          ]
+        },
+        {
+          "id": "combine",
+          "purpose": "Borrow the useful property of a familiar object",
+          "selector": "#combine",
+          "engine": "gsap",
+          "recipe": "M010 (adapted)",
+          "family": "scroll-assembly",
+          "trigger": "scrub 72%\u219258%",
+          "scroll_linked": true,
+          "start_state": "fragments offset and connector mostly hidden",
+          "end_state": "joined geometry and complete connector",
+          "animation_source": "src/app/labs/idea-field/field-motion.tsx",
+          "mobile": "Narrative before code-drawn art, same finite or scroll-linked motion, no pinning.",
+          "runtime_evidence": [
+            "docs/idea-field/verification.md"
+          ]
+        },
+        {
+          "id": "constrain",
+          "purpose": "Pick one rule to narrow the problem",
+          "selector": "#constrain",
+          "engine": "gsap",
+          "recipe": "M029 (adapted)",
+          "family": "boundary compression",
+          "trigger": "enters 72% viewport",
+          "scroll_linked": false,
+          "start_state": "accent plane wider",
+          "end_state": "compact aligned annotation and frame",
+          "animation_source": "src/app/labs/idea-field/field-motion.tsx",
+          "mobile": "Narrative before code-drawn art, same finite or scroll-linked motion, no pinning.",
+          "runtime_evidence": [
+            "docs/idea-field/verification.md"
+          ]
+        },
+        {
+          "id": "test",
+          "purpose": "Name a measurable check",
+          "selector": "#test",
+          "engine": "gsap",
+          "recipe": "M019 (adapted)",
+          "family": "trace reveal",
+          "trigger": "scrub 72%\u219258%",
+          "scroll_linked": true,
+          "start_state": "bare reference axes",
+          "end_state": "tested path connects points",
+          "animation_source": "src/app/labs/idea-field/field-motion.tsx",
+          "mobile": "Narrative before code-drawn art, same finite or scroll-linked motion, no pinning.",
+          "runtime_evidence": [
+            "docs/idea-field/verification.md"
+          ]
+        },
+        {
+          "id": "worked-example",
+          "purpose": "Connect idea, constraint and test in the bus note",
+          "selector": "#worked-example",
+          "engine": "gsap",
+          "recipe": "M006 (adapted)",
+          "family": "ordered layers",
+          "trigger": "enters 72% viewport",
+          "scroll_linked": false,
+          "start_state": "paper guide and faint layers",
+          "end_state": "routes and labels settle together",
+          "animation_source": "src/app/labs/idea-field/field-motion.tsx",
+          "mobile": "Narrative before code-drawn art, same finite or scroll-linked motion, no pinning.",
+          "runtime_evidence": [
+            "docs/idea-field/verification.md"
+          ]
+        },
+        {
+          "id": "challenge",
+          "purpose": "Create a local three-line idea card",
+          "selector": "#challenge",
+          "engine": "gsap",
+          "recipe": "M039 (adapted)",
+          "family": "articulation",
+          "trigger": "enters 72% viewport",
+          "scroll_linked": false,
+          "start_state": "pencil and guides offset",
+          "end_state": "pencil and guides settle separately from form",
+          "animation_source": "src/app/labs/idea-field/field-motion.tsx",
+          "mobile": "Narrative before code-drawn art, same finite or scroll-linked motion, no pinning.",
+          "runtime_evidence": [
+            "docs/idea-field/verification.md"
+          ]
+        },
+        {
+          "id": "carry",
+          "purpose": "Take the idea test into the real world",
+          "selector": "#carry",
+          "engine": "gsap",
+          "recipe": "M011 (adapted)",
+          "family": "unfold and trace",
+          "trigger": "enters 72% viewport",
+          "scroll_linked": false,
+          "start_state": "panel shallow and trace offset",
+          "end_state": "full panel with aligned route",
+          "animation_source": "src/app/labs/idea-field/field-motion.tsx",
+          "mobile": "Narrative before code-drawn art, same finite or scroll-linked motion, no pinning.",
+          "runtime_evidence": [
+            "docs/idea-field/verification.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "seed",
+      "source": "src/app/labs/idea-field/page.tsx",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 1.1
+    },
+    {
+      "id": "observe",
+      "source": "src/app/labs/idea-field/page.tsx",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 1.1
+    },
+    {
+      "id": "combine",
+      "source": "src/app/labs/idea-field/page.tsx",
+      "controls": false,
+      "mode": "scroll-linked",
+      "duration_seconds": 1.1
+    },
+    {
+      "id": "constrain",
+      "source": "src/app/labs/idea-field/page.tsx",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 1.1
+    },
+    {
+      "id": "test",
+      "source": "src/app/labs/idea-field/page.tsx",
+      "controls": false,
+      "mode": "scroll-linked",
+      "duration_seconds": 1.1
+    },
+    {
+      "id": "example",
+      "source": "src/app/labs/idea-field/page.tsx",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 1.1
+    },
+    {
+      "id": "make",
+      "source": "src/app/labs/idea-field/page.tsx",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 1.1
+    },
+    {
+      "id": "carry",
+      "source": "src/app/labs/idea-field/page.tsx",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 1.1
+    }
+  ]
+}

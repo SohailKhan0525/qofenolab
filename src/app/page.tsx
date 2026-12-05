@@ -15,7 +15,22 @@ export const metadata: Metadata = {
   openGraph: { type: "website", title, description, url: siteOrigin, siteName: "Qofeno Lab" },
 };
 
+function IdeaFieldCover() {
+  return <svg viewBox="0 0 400 220" width="100%" height="100%" aria-hidden="true">
+    <path fill="#e2e9ca" d="M0 0h400v220H0z" />
+    <path fill="#c6d698" stroke="#172b24" strokeWidth="2" d="M75 170L160 85l66 97z" />
+    <path fill="#edce67" stroke="#172b24" strokeWidth="2" d="M160 85l65-40 43 74-42 63z" />
+    <path fill="#aabfd0" stroke="#172b24" strokeWidth="2" d="M268 119l49-45 32 66-123 42z" />
+    <path fill="none" stroke="#172b24" strokeWidth="2" strokeDasharray="4 7" d="M50 171l25-1 85-85 65-40 43 74 49-45 33 29" />
+    <circle cx="350" cy="103" r="6" fill="#edce67" stroke="#172b24"/>
+  </svg>;
+}
 const labs = [
+  {
+    slug: "idea-field", name: "Idea Field", category: "Student creativity lab",
+    description: "Combine two familiar things, write one idea and take away a five-minute challenge card.",
+    cover: <IdeaFieldCover />,
+  },
   {
     slug: "meow-lab", name: "Meow Lab", category: "AI credit program",
     description: "A registered domain. A human review. One million AI credits for approved applicants to explore their next idea.",
