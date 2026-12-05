@@ -39,8 +39,11 @@ export function FieldMotion({ children }: { children: ReactNode }) {
         timeline.fromTo(parts, { scaleX: 1.2, transformOrigin: "50% 50%" }, { scaleX: 1, stagger: .1, duration: .47 }, 0)
           .fromTo(ink, { opacity: .25 }, { opacity: 1, duration: .31 }, .31);
       } else if (scene === "test") {
+        const windowCut = section.querySelector("[data-field-window]");
+        const reader = section.querySelector("[data-field-reader]");
+        if (windowCut && reader) timeline.fromTo([windowCut, reader], { x: -184 }, { x: 0, duration: .82, ease: "none" }, .04);
         timeline.fromTo(ink, { strokeDasharray: "100", strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: .8, ease: "none" }, 0)
-          .fromTo(parts, { y: 12, opacity: .2 }, { y: 0, opacity: 1, duration: .28, ease: "none" }, .32);
+          .fromTo(parts, { opacity: .62 }, { opacity: 1, duration: .32, ease: "none" }, 0);
       } else if (scene === "example") {
         timeline.fromTo(parts, { y: 12, opacity: .25 }, { y: 0, opacity: 1, stagger: .17, duration: .45 }, 0)
           .fromTo(ink, { strokeDasharray: "100", strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: .43 }, .27);
@@ -54,6 +57,14 @@ export function FieldMotion({ children }: { children: ReactNode }) {
       timeline.fromTo(signal, { opacity: .22, scale: .6, transformOrigin: "50% 50%" }, {
         opacity: 1, scale: 1, duration: .24, ease: scrub ? "none" : "power2.out",
       }, "-=.12");
+    }
+    const footer = root.current?.querySelector("[data-field-footer]");
+    const departureInk = footer?.querySelector("[data-field-departure-ink]");
+    const departureMark = footer?.querySelector("[data-field-departure-mark]");
+    if (footer && departureInk && departureMark) {
+      gsap.timeline({ scrollTrigger: { id: "idea-field:departure", trigger: footer, start: "top 86%", once: true } })
+        .fromTo(departureInk, { strokeDasharray: "100", strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: .76, ease: "power2.inOut" })
+        .fromTo(departureMark, { opacity: .3, scale: .65, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .28 }, "-=.13");
     }
   }, { scope: root });
 

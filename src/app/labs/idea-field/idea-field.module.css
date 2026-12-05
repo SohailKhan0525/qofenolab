@@ -205,3 +205,32 @@
  .pressGuide, .pressPlate { padding-block: .65rem; }
  .step[data-field-scene="constrain"] .figure { box-shadow: 5px 5px 0 #e4d4b7; }
 }
+
+/* One measurable comparison, then a settled departure. */
+.evidenceWindow { min-width: 0; margin: 0; border: 1px solid #849e96; background: #183238; }
+.evidenceSvg { display: block; width: 100%; height: auto; }
+.evidenceRuler, .evidenceLabels { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem .72rem; padding: .86rem .98rem; color: #dce8d9; font: 650 clamp(.65rem,1vw,.76rem)/1.35 ui-monospace, monospace; letter-spacing: .075em; }
+.evidenceRuler { border-bottom: 1px solid #658280; color: #e9caa2; }
+.evidenceLabels { border-top: 1px solid #658280; }
+.evidenceNotes { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: .72rem; margin: .2rem 0 1.3rem; }
+.evidenceNotes div { padding-block: .7rem; border-block-start: 1px solid #8baba2; min-width: 0; }
+.evidenceNotes dt { font: 730 .71rem/1.4 ui-monospace,monospace; text-transform: uppercase; letter-spacing: .1em; color: #f3cba8; }
+.evidenceNotes dd { margin: .45em 0 0; color: #e0e9db; line-height: 1.45; }
+.departure {
+  inline-size: min(1420px,100%); margin-inline: auto; padding: clamp(38px,6vw,104px) var(--field-gutter);
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.88fr); gap: clamp(18px,6.2vw,110px); align-items: center;
+  background: #162a31; box-shadow: 0 0 0 100vmax #162a31; clip-path: inset(0 -100vmax); color: #f5edd9;
+}
+.departureTitle { margin: .44em 0 .31em; font: 400 clamp(39px,6vw,88px)/.98 var(--font-display), Georgia, serif; letter-spacing: -.055em; }
+.departureText { color: #ccdcd2; max-width: 42ch; margin: 0 0 1.2rem; }
+.departure .index { color: #efc1a2; }
+.departure .index span { border-color: #83a39d; }
+.departureLinks { display:flex; flex-wrap:wrap; gap: .15rem 1.15rem; }
+.departureLinks a { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: .21em; font-weight: 650; }
+.departureLinks a:focus-visible { outline-color: #fac29b; }
+.departureArt { width: 100%; height: auto; display: block; border: 1px solid #648887; background: #203a40; }
+@media(max-width:675px) {
+  .departure { grid-template-columns: minmax(0,1fr); }
+  .departureTitle { font-size: clamp(36px, 10vw, 60px); }
+  .evidenceNotes { grid-template-columns: 1fr; gap: .42rem; }
+}

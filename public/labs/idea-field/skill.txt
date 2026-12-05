@@ -1,3 +1,4 @@
 Website skill: premium-next-react
-Pinned source: https://github.com/SohailKhan0525/skills/tree/295e6a7f8ba719e2a47537d559991cd1ee093068/skills/premium-next-react
+Pinned source: https://github.com/SohailKhan0525/skills/tree/cccfa654fcda6ae2443e0c8d4349758aad54f559/skills/premium-next-react
 Original paper idea press and field-book layouts. No reference prompts, code, imagery, or previews reused.
+Curated study: original evidence window and closing register; no gallery source or imagery.

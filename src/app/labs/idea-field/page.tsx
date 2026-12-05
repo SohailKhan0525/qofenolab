@@ -82,6 +82,59 @@ function IdeaPress() {
   </div>;
 }
 
+function EvidenceWindow() {
+  return <figure className={styles.evidenceWindow} data-field-art aria-hidden="true">
+    <div className={styles.evidenceRuler}><span>REGISTER / 05</span><span>FROM GUESS TO CHECK</span></div>
+    <svg className={styles.evidenceSvg} viewBox="0 0 460 224" aria-hidden="true" focusable="false">
+      <defs><clipPath id="idea-field-evidence-window"><rect data-field-window x="241" y="26" width="197" height="164"/></clipPath></defs>
+      <g fill="none" stroke="#789899" strokeWidth="1" opacity=".68">
+        <path d="M22 32h184v153H22Z M253 32h184v153H253Z"/>
+        <path d="M22 155h184M253 155h184M22 65h184M253 65h184" strokeDasharray="3 6"/>
+        <path d="M43 167h138m94 0h140"/>
+        <path d="M40 76v66m37-66v66m37-66v66m37-66v66m37-66v66" opacity=".42"/>
+        <path d="M271 76v66m37-66v66m37-66v66m37-66v66m37-66v66" opacity=".42"/>
+      </g>
+      <g data-field-part>
+        <path d="M44 126C77 49 117 144 159 93l23-13" fill="none" stroke="#9eb4ae" strokeWidth="2.4" strokeDasharray="4 7"/>
+        <circle cx="120" cy="115" r="20" fill="none" stroke="#96aca9" strokeWidth="1.3" strokeDasharray="3 4"/>
+      </g>
+      <g clipPath="url(#idea-field-evidence-window)">
+        <path d="M255 35h180v150H255Z" fill="#2a454a" opacity=".9"/>
+        <path d="M272 123l35-20 36 7 37-30 35 13" fill="none" stroke="#f1d3ad" strokeWidth="2.8" pathLength="100" data-field-ink/>
+        <path d="M272 132h144M380 74v69" fill="none" stroke="#78b7a8" strokeDasharray="3 5"/>
+        <circle cx="380" cy="80" r="7" fill="#ffc99f" stroke="#162d31" strokeWidth="2"/>
+        <path data-field-reader d="M435 38v144m-6-144h6m-6 144h6" fill="none" stroke="#9dd4bb" strokeWidth="2"/>
+      </g>
+      <path d="M215 109h25m-7-6 7 6-7 6" fill="none" stroke="#d7bc96" strokeWidth="1.5"/>
+      <circle data-field-signal cx="435" cy="185" r="5" fill="#9dd4bb"/>
+    </svg>
+    <figcaption className={styles.evidenceLabels}><span>01 / A hunch</span><span>02 / A result you can check</span></figcaption>
+  </figure>;
+}
+
+function FieldDeparture() {
+  return <footer className={styles.departure} data-field-footer>
+    <div className={styles.departureCopy}>
+      <p className={styles.index}><span aria-hidden="true">IF</span>FIELD NOTE / END OF RUN</p>
+      <p className={styles.departureTitle}>Keep the idea.<br/>Take it outside.</p>
+      <p className={styles.departureText}>A useful idea is one you can try. Take your card with you, test it on a real day, and write down what happened.</p>
+      <nav className={styles.departureLinks} aria-label="Next steps">
+        <a href="#challenge">Your idea card</a><a href="#start">Back to the start</a><Link href="/">All Qofeno labs</Link>
+      </nav>
+    </div>
+    <svg className={styles.departureArt} aria-hidden="true" focusable="false" viewBox="0 0 440 226">
+      <g fill="none" stroke="#759a9f" strokeWidth="1" opacity=".66">
+        <path d="M39 34h362v158H39Z M39 85h362m-362 55h362M100 34v158m61-158v158m59-158v158m61-158v158m61-158v158" strokeDasharray="4 7" />
+        <ellipse cx="221" cy="113" rx="156" ry="61" transform="rotate(-14 221 113)"/>
+      </g>
+      <path d="M86 163l86-112 61 63 84-59 48 108Z" fill="#29464b" stroke="#83a7a1"/>
+      <path data-field-departure-ink pathLength="100" d="M55 164H86l86-113 61 63 84-59 68 11" fill="none" stroke="#f4bc99" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="86" cy="163" r="5" fill="#a5cdb5"/><circle cx="233" cy="114" r="5" fill="#a5cdb5"/>
+      <circle data-field-departure-mark cx="385" cy="66" r="8" fill="#f4bc99" stroke="#243c40" strokeWidth="2"/>
+    </svg>
+  </footer>;
+}
+
 function Illustration({ scene }: { scene: Scene }) {
   return <div className={styles.figure} data-field-art aria-hidden="true">
     <svg viewBox="0 0 410 234" focusable="false" aria-hidden="true" className={styles.figureSvg}>
@@ -110,13 +163,6 @@ function Illustration({ scene }: { scene: Scene }) {
         <g data-field-part><path d="M136 86h143v64H136Z" fill="none" stroke="currentColor" strokeWidth="2" /></g>
         <path data-field-ink d="M136 75h143m-143-7v14m143-14v14m12 4v64" fill="none" stroke="currentColor" strokeWidth="2" pathLength="100"/>
         <circle data-field-signal cx="279" cy="150" r="7" fill="var(--field-yellow)" stroke="currentColor"/>
-      </>}
-      {scene === "test" && <>
-        <path d="M55 156h301M55 156V66" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path d="M72 142L140 127 208 118 279 103 339 82" fill="none" stroke="currentColor" strokeDasharray="4 7"/>
-        <path data-field-ink d="M72 144l68-31 68 12 71-54 60 10" fill="none" stroke="currentColor" strokeWidth="3" pathLength="100"/>
-        <g data-field-part><circle cx="140" cy="113" r="7" fill="var(--field-blue)" stroke="currentColor"/><circle cx="208" cy="125" r="7" fill="var(--field-blue)" stroke="currentColor" /></g>
-        <circle data-field-signal cx="279" cy="71" r="13" fill="var(--field-yellow)" stroke="currentColor" strokeWidth="2"/>
       </>}
       {scene === "example" && <>
         <path d="M86 57h187l49 42v83H86Z" fill="var(--field-pale)" stroke="currentColor" strokeWidth="2"/>
@@ -157,7 +203,7 @@ function Step({ id, scene, index, label, title, children }: {
       <h2 id={id + "-title"}>{title}</h2>
       {children}
     </div>
-    <Illustration scene={scene} />
+    {scene === "test" ? <EvidenceWindow /> : <Illustration scene={scene} />}
   </section>;
 }
 
@@ -195,7 +241,11 @@ export default function IdeaFieldPage() {
           <p className={styles.note}>Pick just one rule. A pile of rules makes it harder to tell which one helped.</p>
         </Step>
         <Step id="test" scene="test" index="05" label="Check" title="Write the test before the pitch.">
-          <p>Decide what you could see or count if the idea worked. “A friend can find the right departure in under ten seconds” is more useful than “people will like it.”</p>
+          <p>Decide what you could see or count if the idea worked. Make the change small enough to notice.</p>
+          <dl className={styles.evidenceNotes}>
+            <div><dt>A hunch</dt><dd>People will like it.</dd></div>
+            <div><dt>A test</dt><dd>A friend can find the right departure in ten seconds.</dd></div>
+          </dl>
           <p className={styles.note}>If the test fails, the result still teaches you something.</p>
         </Step>
         <Step id="worked-example" scene="example" index="06" label="Worked example" title="The last bus, on a scrap of paper.">
@@ -221,7 +271,7 @@ export default function IdeaFieldPage() {
           <a href="#challenge" className={styles.textLink}>Back to your idea card <DownMark /></a>
         </Step>
       </main>
-      <footer className={styles.footer}><Link href="/">All Qofeno labs</Link><span>Idea Field / Make · test · repeat</span></footer>
+      <FieldDeparture />
     </div>
   </FieldMotion>;
 }
