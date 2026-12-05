@@ -23,8 +23,12 @@ export function FieldMotion({ children }: { children: ReactNode }) {
         },
       });
       if (scene === "seed") {
-        timeline.fromTo(parts, { y: 16, opacity: 0.48 }, { y: 0, opacity: 1, stagger: .13, duration: .48 }, 0)
-          .fromTo(ink, { strokeDasharray: "100", strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: .69, ease: "power2.inOut" }, .08);
+        const posts = section.querySelector("[data-field-press-post]");
+        timeline.fromTo(parts, { y: (i) => i === 0 ? 28 : -45, x: (i) => i === 0 ? -19 : 26, opacity: .56 },
+          { y: 0, x: 0, opacity: 1, stagger: .14, duration: .71, ease: "power3.out" }, 0)
+          .fromTo(ink, { strokeDasharray: "100", strokeDashoffset: 100 },
+            { strokeDashoffset: 0, duration: .74, ease: "power2.inOut" }, .17);
+        if (posts) timeline.fromTo(posts, { opacity: .18 }, { opacity: .72, duration: .63 }, .12);
       } else if (scene === "observe") {
         timeline.fromTo(parts, { x: -28, opacity: .42 }, { x: 0, opacity: 1, duration: .55 }, 0)
           .fromTo(ink, { x: 27, opacity: .35 }, { x: 0, opacity: 1, duration: .43 }, .12);

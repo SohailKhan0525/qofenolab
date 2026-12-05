@@ -15,3 +15,6 @@ A field notebook with imperfect angular combinations, restraint around the print
 8. Carry: offer a repeatable next action. Unfold one plane and follow the closing route.
 
 No reused reference assets, mock buttons or ongoing autoplay loop. Motion stays active regardless of a separate OS preference branch in this route; site-wide behavior on other routes is untouched. Layout, copy and SVG are server-rendered; the GSAP wrapper and workbench are scoped client components. No credentials, account actions or backend.
+
+## Gallery-informed rebuild
+The second edition uses the [scene-contract method](https://github.com/SohailKhan0525/skills/blob/295e6a7f8ba719e2a47537d559991cd1ee093068/skills/premium-next-react/references/gallery-to-production.md). A dark reading rail and a procedural axonometric press establish the opening scene. Independently moving planes align inside a static registration frame, while the copy remains outside the art. Short, reversible combine/test chapters use the same visual grammar; the observation plate, dimensional rule plate, dark evidence chapter and light workbench differ in composition and density. Narrow widths keep the reading rail above the self-running illustration. All projection vertices, surfaces and GSAP sequences are original. Eight sections and the local idea-card behavior are retained.

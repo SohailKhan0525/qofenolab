@@ -23,6 +23,65 @@ const dots = Array.from({ length: 72 }, (_, i) => ({
   r: (i * 17) % 9 === 0 ? 1.7 : 0.9,
 }));
 
+type DrawingPoint = readonly [number, number, number];
+const projection = ([x, y, z]: DrawingPoint) => [338 + x * 1.04 - y * .83, 283 + x * .34 + y * .47 - z * 1.05];
+const vertices = (...points: DrawingPoint[]) => points.map((p) => projection(p).join(",")).join(" ");
+const trace = (...points: DrawingPoint[]) => points.map((p, i) => (i === 0 ? "M" : "L") + projection(p).join(" ")).join(" ");
+const plane = (x: number, y: number, w: number, h: number, z: number) =>
+  vertices([x, y, z], [x+w,y,z], [x+w,y+h,z], [x,y+h,z]);
+
+function IdeaPress() {
+  const center = projection([40, 14, 111]);
+  return <div className={styles.press} data-field-art aria-hidden="true">
+    <div className={styles.pressGuide}><span>IF / 01</span><span>OBSERVE · JOIN · TEST</span></div>
+    <svg viewBox="0 0 680 434" aria-hidden="true" focusable="false" className={styles.pressSvg}>
+      <g fill="none" stroke="#82a5aa" strokeWidth="1" opacity=".47">
+        <path d="M24 56V32h24m584 0h24v24M24 371v24h24m584 0h24v-24"/>
+        <ellipse cx="338" cy="207" rx="250" ry="133" strokeDasharray="4 11"/>
+        <ellipse cx="338" cy="207" rx="289" ry="157"/>
+        <path d="M42 207h596M338 36v349" strokeDasharray="2 8"/>
+      </g>
+      <g fill="#aac2bc" opacity=".48">
+        {Array.from({length:42},(_,i)=><circle key={i} cx={44+(i*97)%595} cy={51+(i*103)%325} r={i%5===0?1.8:.9}/>)}
+      </g>
+      <polygon points={vertices([-151,-97,0],[142,-97,0],[142,110,0],[-151,110,0])} fill="#111d26" stroke="#80a1a3" strokeWidth="1"/>
+      <polygon points={vertices([-151,110,0],[142,110,0],[142,110,-22],[-151,110,-22])} fill="#314d55" stroke="#82a6a8"/>
+      <polygon points={vertices([142,-97,0],[142,110,0],[142,110,-22],[142,-97,-22])} fill="#22353c" stroke="#82a6a8"/>
+      <g fill="none" stroke="#668891" strokeWidth="1.1" opacity=".85">
+        {[-128,-93,-58,-23,12,47,82,117].map((x)=><path key={x} d={trace([x,-94,1],[x,107,1])}/>)}
+        {[-68,-36,-4,28,60,92].map((y)=><path key={y} d={trace([-149,y,1],[141,y,1])}/>)}
+      </g>
+      <g data-field-press-post fill="none" stroke="#b8cbbe" strokeWidth="1.2" strokeDasharray="4 7" opacity=".7">
+        <path d={trace([-109,-72,4],[-109,-72,111])}/>
+        <path d={trace([109,71,4],[109,71,111])}/>
+        <path d={trace([109,-72,4],[109,-72,111])}/>
+        <path d={trace([-109,71,4],[-109,71,111])}/>
+      </g>
+      <g data-field-part>
+        <polygon points={plane(-112,-70,220,140,48)} fill="#26474e" stroke="#b5d5cc" strokeWidth="1.7"/>
+        <polygon points={vertices([-112,70,48],[108,70,48],[108,70,37],[-112,70,37])} fill="#365e65" stroke="#b5d5cc"/>
+        <polygon points={vertices([-82,-47,49],[-9,-47,49],[-2,15,49],[-76,15,49])} fill="#83bfb6" stroke="#d0e4d8"/>
+        <polygon points={vertices([22,-36,49],[80,-53,49],[87,13,49],[33,33,49])} fill="#f1916f" stroke="#f6d0b3"/>
+      </g>
+      <g data-field-part>
+        <polygon points={plane(-112,-70,220,140,111)} fill="#f1ebce" stroke="#faf4dc" strokeWidth="1.6"/>
+        <polygon points={vertices([-112,70,111],[108,70,111],[108,70,101],[-112,70,101])} fill="#b8b295" stroke="#f1ebce"/>
+        <polygon points={vertices([108,-70,111],[108,70,111],[108,70,101],[108,-70,101])} fill="#8e9177" stroke="#f1ebce"/>
+        <g fill="none" stroke="#667766" strokeWidth="1" opacity=".64">
+          {[-46,-24,-2,20,42].map((y)=><path key={y} d={trace([-98,y,112],[97,y,112])}/>)}
+          <path d={trace([-98,-55,112],[-98,52,112],[96,52,112],[96,-55,112],[-98,-55,112])}/>
+        </g>
+        <polygon points={vertices([-77,28,112],[-45,-37,112],[0,-15,112],[40,14,112],[-15,31,112])} fill="#78a89d" stroke="#183c40" strokeWidth="1.5"/>
+        <polygon points={vertices([0,-15,112],[54,-38,112],[79,-5,112],[40,14,112],[-15,31,112])} fill="#f29b77" stroke="#183c40" strokeWidth="1.5"/>
+        <path d={trace([-87,40,113],[-45,-37,113],[0,-15,113],[54,-38,113],[79,-5,113],[93,-12,113])} fill="none" stroke="#233e3c" strokeWidth="1.5"/>
+      </g>
+      <path data-field-ink d={trace([-156,98,2],[-94,53,2],[-39,45,49],[-16,32,112],[40,14,112])} fill="none" stroke="#feac82" strokeWidth="3.5" strokeLinecap="round" pathLength="100"/>
+      <circle data-field-signal cx={center[0]} cy={center[1]} r="7" fill="#f3926d" stroke="#203d41" strokeWidth="2.6"/>
+    </svg>
+    <div className={styles.pressPlate}><span>FIG. 01 — THE IDEA PRESS</span><span>TWO INPUTS / ONE TEST</span></div>
+  </div>;
+}
+
 function Illustration({ scene }: { scene: Scene }) {
   return <div className={styles.figure} data-field-art aria-hidden="true">
     <svg viewBox="0 0 410 234" focusable="false" aria-hidden="true" className={styles.figureSvg}>
@@ -30,13 +89,6 @@ function Illustration({ scene }: { scene: Scene }) {
         <circle key={x + ":" + y} cx={x} cy={y} r={r} />
       )}</g>
       <path d="M16 29V16H29 M381 16h13v13 M394 205v13h-13 M29 218H16v-13" fill="none" stroke="currentColor"/>
-      {scene === "seed" && <>
-        <path d="M72 175L116 63 176 103 222 52 308 82 339 150 236 193Z" fill="var(--field-pale)" stroke="currentColor" strokeWidth="1.5"/>
-        <g data-field-part><path d="M72 175L176 103l60 90Z" fill="var(--field-green)" stroke="currentColor"/><path d="M176 103l46-51 36 58-22 83Z" fill="var(--field-yellow)" stroke="currentColor"/></g>
-        <g data-field-part><path d="M258 110l50-28 31 68-103 43Z" fill="var(--field-blue)" stroke="currentColor"/><path d="M236 193l22-83 81 40Z" fill="none" stroke="currentColor" opacity=".65"/></g>
-        <path data-field-ink d="M53 178l19-3 104-72 46-51 36 58 50-28 48 25" fill="none" stroke="var(--field-ink)" strokeWidth="2.5" pathLength="100"/>
-        <circle data-field-signal cx="356" cy="107" r="7" fill="var(--field-yellow)" stroke="currentColor" strokeWidth="2"/>
-      </>}
       {scene === "observe" && <>
         <path d="M66 116c65-89 208-89 277 0-70 90-212 90-277 0Z" fill="var(--field-pale)" stroke="currentColor" strokeWidth="2"/>
         <circle cx="204" cy="116" r="43" fill="var(--field-blue)" stroke="currentColor" />
@@ -123,12 +175,12 @@ export default function IdeaFieldPage() {
         <section id="start" className={styles.hero} data-field-scene="seed" aria-labelledby="idea-field-title">
           <div className={styles.heroCopy}>
             <p className={styles.index}><span>01</span>A five-minute lab for students</p>
-            <h1 id="idea-field-title">Make something<br className={styles.wideBreak}/> of what<br className={styles.wideBreak}/> you know.</h1>
+            <h1 id="idea-field-title">Make something <em>of what you know.</em></h1>
             <p>Take two things you already understand. Use them to solve one small problem. Then decide how you’d know if your idea works.</p>
             <a href="#challenge" className={styles.primary}>Try a five-minute challenge <DownMark /></a>
             <p className={styles.meta}>No account. No timer. Keep what you make.</p>
           </div>
-          <Illustration scene="seed" />
+          <IdeaPress />
         </section>
         <Step id="observe" scene="observe" index="02" label="Notice" title="Find one detail that matters.">
           <p>Start with a small hassle you’ve actually had: a missed bus, a messy desk, a group project nobody remembers to check. Describe what happened before jumping to why.</p>

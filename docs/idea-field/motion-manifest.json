@@ -14,11 +14,11 @@
           "selector": "#start",
           "engine": "gsap",
           "recipe": "M010 (adapted)",
-          "family": "art assembly",
+          "family": "procedural axonometric assembly",
           "trigger": "automatic on mount",
           "scroll_linked": false,
-          "start_state": "geometric planes offset; line staged",
-          "end_state": "resting full plate, line and marker",
+          "start_state": "Press plane and plate offset on separate axes; registration frame fixed.",
+          "end_state": "Both planes settle on the static registration system, followed by the connecting stroke and marker.",
           "animation_source": "src/app/labs/idea-field/field-motion.tsx",
           "mobile": "Narrative before code-drawn art, same finite or scroll-linked motion, no pinning.",
           "runtime_evidence": [
@@ -153,7 +153,7 @@
       "source": "src/app/labs/idea-field/page.tsx",
       "controls": false,
       "mode": "finite",
-      "duration_seconds": 1.1
+      "duration_seconds": 1.2
     },
     {
       "id": "observe",

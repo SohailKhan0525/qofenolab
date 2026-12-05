@@ -109,3 +109,99 @@
  .header { align-items: start; padding-block: .45rem; font-size: .8rem; }
  .header nav { gap: 0 .5rem; }
 }
+
+/* Edition two: a reading rail, an exploded press, and a quieter field book. */
+.page {
+  --field-paper: #f4eee2;
+  --field-pale: #e9e0c7;
+  --field-ink: #203938;
+  --field-dim: #3c514d;
+  --field-green: #83b5a5;
+  --field-yellow: #f1a37c;
+  --field-blue: #a3b9c2;
+  --field-line: #8d9c8e;
+  --press-bg: #15252d;
+  --press-text: #f8eedb;
+}
+.header {
+  color: var(--press-text);
+  box-shadow: 0 0 0 100vmax var(--press-bg);
+  clip-path: inset(0 -100vmax);
+  background: var(--press-bg);
+  min-height: 70px;
+}
+.header .wordmark span { color: #f5ac87; }
+.header nav a { text-decoration-color: #9ab5b0; }
+.header a:focus-visible, .hero a:focus-visible, .step[data-field-scene="test"] a:focus-visible { outline-color: #fac29b; }
+.hero {
+  isolation: isolate;
+  background: var(--press-bg);
+  color: var(--press-text);
+  border-color: #607d80;
+  box-shadow: 0 0 0 100vmax var(--press-bg);
+  clip-path: inset(0 -100vmax);
+  grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr);
+  gap: clamp(18px,4vw,70px);
+  padding-block: clamp(54px,8vw,118px) clamp(56px,8.5vw,133px);
+}
+.hero .index { color: #debf97; }
+.hero .index span { border-color: #688982; }
+.hero h1 { font-size: clamp(49px,6.22vw,102px); line-height: .95; text-wrap: pretty; letter-spacing: -.062em; }
+.hero h1 em { display: block; font-style: normal; color: #f4a781; }
+.heroCopy > p:not(.index,.meta) { color: #e0e1cc; }
+.hero .meta { color: #acc4ba; }
+.hero .primary {
+  color: #233537; background: #f5ae86; border-color: #f5ae86;
+  justify-content: space-between; min-height: 52px; padding-inline: 1.13em;
+}
+.hero .primary:hover { background: #f8c6a6; }
+.press {
+  min-inline-size: 0;
+  background: #1c333c;
+  border: 1px solid #66888b;
+  overflow: clip;
+  border-radius: 2px;
+  color: #dedeca;
+}
+.pressGuide, .pressPlate {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .45rem .8rem;
+  padding: .92rem clamp(.7rem,2vw,1.4rem);
+  font: 600 clamp(.59rem,.9vw,.76rem)/1.3 ui-monospace,monospace;
+  letter-spacing: .11em;
+}
+.pressGuide { border-bottom: 1px solid #4c7075; color: #c5d6cc; }
+.pressPlate { border-top: 1px solid #4c7075; }
+.pressPlate span:last-child { color: #f0ad88; }
+.pressSvg { display: block; width: 100%; height: auto; aspect-ratio: 680 / 434; }
+.step { padding-block: clamp(46px,7.3vw,122px); }
+.step[data-field-scene="observe"] { border-top: 0; }
+.step[data-field-scene="observe"] .figure { border-radius: 50% 50% 4px 4px / 29% 29% 4px 4px; background: #e7e4cf; }
+.step[data-field-scene="combine"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); }
+.step[data-field-scene="combine"] .figure { background: #dbe2d6; border-inline-start: 6px solid #347167; }
+.step[data-field-scene="combine"] .figureSvg { aspect-ratio: 410 / 206; }
+.step[data-field-scene="constrain"] .figure { box-shadow: 11px 11px 0 #e4d4b7; background: #efe6cf; }
+.step[data-field-scene="test"] {
+  color: var(--press-text); background: #233d45; border-color: #729194;
+  box-shadow: 0 0 0 100vmax #233d45; clip-path: inset(0 -100vmax);
+  gap: clamp(26px,6vw,100px);
+}
+.step[data-field-scene="test"] .stepCopy > p:not(.index) { color: #d0e0d8; }
+.step[data-field-scene="test"] .index span { border-color: #9bb4ae; }
+.step[data-field-scene="test"] .figure { color: #b4d2c8; background: #183138; border-color: #759691; }
+.step[data-field-scene="test"] .plate { color: #e0c5a2; border-color: #759691; }
+.step[data-field-scene="example"] .example { border-left: 2px solid #91a697; padding-left: .95rem; }
+.step[data-field-scene="example"] .figure { background: #e8dcc3; }
+.challenge .workbench { background: #ece4d2; border: 1px solid #9c9d86; }
+.challenge .field :is(textarea,input) { background: #fcf6e9; }
+.challenge .prompt { border-block-end-color: #9c9d86; }
+.step[data-field-scene="carry"] .figure { border-radius: 2px 2px 42% 42% / 2px 2px 13% 13%; background: #dce6d7; }
+@media(max-width:880px) {
+ .hero h1 { font-size: clamp(46px,7.5vw,75px); }
+}
+@media(max-width:675px) {
+ .hero, .step[data-field-scene="combine"] { grid-template-columns: 1fr; }
+ .hero { padding-block: 39px 53px; gap: 28px; }
+ .hero h1 { font-size: clamp(45px,11vw,68px); }
+ .pressGuide, .pressPlate { padding-block: .65rem; }
+ .step[data-field-scene="constrain"] .figure { box-shadow: 5px 5px 0 #e4d4b7; }
+}
