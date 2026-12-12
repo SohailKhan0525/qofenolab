@@ -1,6 +1,6 @@
 "use client";
 import { useRef, type ReactNode, type MouseEvent } from "react";
-import { gsap, useGSAP, ScrollTrigger, reduceMotion } from "@/lib/gsap";
+import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 
 export default function Motion({ children }: { children: ReactNode }) {
   const main = useRef<HTMLElement>(null);
@@ -8,7 +8,7 @@ export default function Motion({ children }: { children: ReactNode }) {
     () => {
       const root = main.current!;
       const media = gsap.matchMedia();
-      const normal = "(prefers-reduced-motion: no-preference)";
+
       const q = gsap.utils.selector(root);
       const uses = root.querySelector<HTMLElement>(".hz-uses")!;
       const questions = root.querySelector<HTMLElement>(".hz-questions")!;
@@ -19,7 +19,7 @@ export default function Motion({ children }: { children: ReactNode }) {
       });
       resize.observe(questions);
       media.add(
-        normal,
+        "all",
         () => {
           const opening = gsap.timeline();
           opening
@@ -34,24 +34,22 @@ export default function Motion({ children }: { children: ReactNode }) {
               0,
             )
             .from(
-              ".hz-birds svg",
-              { x: -84, y: 18, duration: 4.32, ease: "power2.out" },
+              ".hz-orbit",
+              {
+                rotation: -9,
+                y: 34,
+                scale: 0.92,
+                duration: 1.65,
+                ease: "expo.out",
+              },
               0,
             )
             .from(
-              ".hz-wings",
-              {
-                scaleY: -0.66,
-                transformOrigin: "50% 90%",
-                duration: 0.37,
-                repeat: 8,
-                yoyo: true,
-                ease: "sine.inOut",
-                stagger: 0.07,
-              },
+              ".hz-ground",
+              { scaleX: 0.73, opacity: 0.35, duration: 1.45 },
               0,
-            );
-
+            )
+            .from(".hz-ui", { y: 15, opacity: 0.35, duration: 1 }, 0.15);
           gsap
             .timeline({
               scrollTrigger: {
@@ -62,12 +60,9 @@ export default function Motion({ children }: { children: ReactNode }) {
               },
               defaults: { ease: "none" },
             })
-            .to(
-              ".hz-depth",
-              { scale: 1.09, yPercent: 11, transformOrigin: "67% 75%" },
-              0,
-            )
-            .to(".hz-birds", { yPercent: -100, xPercent: 44 }, 0);
+            .to(".hz-float", { yPercent: 26, scale: 1.14 }, 0)
+            .to(".hz-ground", { scaleX: 1.22, opacity: 0 }, 0)
+            .to(".hz-light", { xPercent: -9 }, 0);
 
           gsap
             .timeline({
@@ -124,10 +119,9 @@ export default function Motion({ children }: { children: ReactNode }) {
         root,
       );
       media.add(
-        { wide: "(min-width:861px) and (min-height:600px)", motion: normal },
+        { wide: "(min-width:861px) and (min-height:600px)", all: "all" },
         (ctx) => {
-          if (!ctx.conditions?.motion) return;
-          const wide = !!ctx.conditions.wide;
+          const wide = !!ctx.conditions?.wide;
           if (wide) uses.classList.add("hz-story");
           const objects = q(".hz-object");
           q(".hz-lesson").forEach((section, i) => {
@@ -227,7 +221,7 @@ export default function Motion({ children }: { children: ReactNode }) {
     // refresh the scroll geometry before starting native smooth scrolling.
     requestAnimationFrame(() =>
       target.scrollIntoView({
-        behavior: reduceMotion() ? "instant" : "smooth",
+        behavior: "smooth",
         block: "start",
       }),
     );

@@ -12,7 +12,10 @@ export function SmoothScroll({children}: {children: ReactNode}) {
     const conditions = gsap.matchMedia();
     let mounted = true;
     document.fonts.ready.then(() => { if (mounted) ScrollTrigger.refresh(); });
-    if (!pathname.startsWith("/labs/meow-lab")) conditions.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
+    const media = pathname === "/labs/horizon" || pathname === "/labs/horizon/"
+      ? "(pointer: fine)"
+      : "(prefers-reduced-motion: no-preference) and (pointer: fine)";
+    if (!pathname.startsWith("/labs/meow-lab")) conditions.add(media, () => {
       const lenis = new Lenis({ duration: 0.8, smoothWheel: true, autoRaf: false, anchors: false });
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (seconds: number) => lenis.raf(seconds * 1000);

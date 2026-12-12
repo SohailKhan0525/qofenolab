@@ -11,6 +11,9 @@ const links = [
   ["faq", "FAQ"],
 ];
 export default function Hero() {
+  const [paused, pause] = useState(false);
+  const [spins, spin] = useState(0);
+  const [available, ready] = useState<boolean | null>(null);
   const [night, setNight] = useState(false);
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
@@ -41,8 +44,9 @@ export default function Hero() {
       className="hz-hero"
       aria-labelledby="hz-title"
       data-night={night}
+      data-paused={paused}
     >
-      <Scenery night={night} />
+      <div className="hz-light" aria-hidden="true" />
       <header
         className="hz-head"
         ref={header}
@@ -88,11 +92,25 @@ export default function Hero() {
           Qofeno is a conversational AI that helps you read closely, write
           clearly, and make better decisions.
         </p>
-        <a className="hz-cta hz-explore" href="#demo">
-          Explore the demo <Icon name="arrow" />
-        </a>
+        <div className="hz-actions">
+          <a className="hz-cta hz-explore" href="#demo">
+            Explore the demo <Icon name="arrow" />
+          </a>
+          {available !== false && (
+            <button
+              className="hz-turn"
+              disabled={!available}
+              type="button"
+              onClick={() => spin((n) => n + 1)}
+            >
+              <Icon name="cube" />
+              Spin 360°
+            </button>
+          )}
+        </div>
       </div>
-      <div className="hz-tools">
+      <Scenery night={night} paused={paused} spin={spins} onReady={ready} />
+      <div className="hz-tools hz-ui">
         <a href="#demo" className="hz-scroll">
           <span>
             <Icon name="down" />
@@ -100,6 +118,15 @@ export default function Hero() {
           <span>Scroll to explore</span>
         </a>
         <Ambience />
+        <button
+          className="hz-pause"
+          type="button"
+          aria-label={paused ? "Play scene" : "Pause scene"}
+          title={paused ? "Play scene" : "Pause scene"}
+          onClick={() => pause(!paused)}
+        >
+          <Icon name={paused ? "play" : "pause"} />
+        </button>
         <div role="group" aria-label="Time of day" className="hz-time">
           <button
             type="button"

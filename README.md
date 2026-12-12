@@ -4,7 +4,7 @@ Qofeno Lab is a collection of interactive browser projects. The home page is a d
 
 | Project | What to try | URL |
 | --- | --- | --- |
-| Qofeno Horizon | Switch the lake from dawn to dusk, try a scripted conversation and build a prompt. | [Open Horizon](https://qofeno.vercel.app/labs/horizon/) |
+| Qofeno Horizon | Turn a 3D sailing yacht, switch from dawn to dusk and try a sample conversation. | [Open Horizon](https://qofeno.vercel.app/labs/horizon/) |
 | Idea Field | Make and test a small creative idea, then download the card. | [Open Idea Field](https://qofeno.vercel.app/labs/idea-field/) |
 | Meow Lab | Explore the domain-owner AI credit program, review process and application checklist. | [Open Meow Lab](https://qofeno.vercel.app/labs/meow-lab/) |
 | Under Sail | Orbit a Three.js pirate ship on a sunset ocean. Its standalone HTML also runs offline. | [Open Under Sail](https://qofeno.vercel.app/labs/sailboat/) |
@@ -49,6 +49,10 @@ A free, eight-section Next.js lab for students. All eight illustrations are orig
 
 ## Qofeno Horizon
 
-The Horizon route renders an illustrated lake at dawn and dusk. A worker paints the terrain and reflection. GSAP drives the sail, flock, scroll transitions and three dimensional paper and compass studies. Audio is synthesized on demand. Each demo is scripted, the prompt builder runs locally, and launch updates use the existing Qofeno Atom feed.
+Horizon puts a Blender yacht on a mountain lake inside a glass globe. Drag the yacht, press the arrow keys or choose Spin 360°. Home restores the starting angle. A worker paints the two skies and terrain. WebGL2 renders the model, reflections, water and glass. An SVG keeps the lake visible during loading and on devices without WebGL2. The pause button stops ambient motion in the globe. The page uses the same motion sequence for either system preference.
+
+The mesh ships in [yacht.json](public/labs/horizon/yacht.json). To regenerate it, use Blender 4.3 from the repository root with `blender -b -t 2 -P scripts/horizon/yacht.py`. The web build only needs the exported mesh.
+
+GSAP animates the scroll transitions, notebook, letter and compass. Audio is synthesized on demand. Each demo is scripted, the prompt builder runs locally, and launch updates use the existing Qofeno Atom feed.
 
 [Design and sources](docs/horizon/design-plan.md) · [Motion coverage](docs/horizon/motion-manifest.json) · [Browser checks](docs/horizon/verification.md)

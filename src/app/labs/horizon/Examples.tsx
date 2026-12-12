@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, type ReactNode } from "react";
-import { gsap, useGSAP, ScrollTrigger, reduceMotion } from "@/lib/gsap";
+import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { Icon, Sunburst } from "./Marks";
 
 const examples = [
@@ -79,7 +79,7 @@ export default function Examples({ children }: { children: ReactNode }) {
         return;
       }
       ScrollTrigger.refresh();
-      if (reduceMotion()) return;
+
       gsap.from(".hz-message", {
         opacity: 0.4,
         y: 10,

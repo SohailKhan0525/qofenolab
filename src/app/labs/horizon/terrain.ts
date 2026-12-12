@@ -29,15 +29,11 @@ function field(seed: number) {
 }
 
 export function framing(w: number, h: number) {
-  const tight = unit((1.34 - w / h) / 0.58);
   return {
-    tight,
-    horizon: Math.floor(h * mix(0.744, 0.795, tight)),
-    sunX: w * mix(0.731, 0.765, tight),
-    sunY: h * mix(0.409, 0.553, tight),
-    radius: Math.min(h * 0.179, w * 0.165),
-    boatX: w * mix(0.683, 0.633, tight),
-    boatSize: Math.min(h * 0.178, w * 0.199),
+    horizon: Math.floor(h * 0.595),
+    sunX: w * 0.698,
+    sunY: h * 0.327,
+    radius: w * 0.135,
   };
 }
 
@@ -157,13 +153,13 @@ const ranges: Ridge[] = [
   ],
 ];
 export function drawLand(c: Pen, w: number, h: number, night: boolean) {
-  const { horizon: line, sunX, sunY, radius, tight } = framing(w, h);
+  const { horizon: line, sunX, sunY, radius } = framing(w, h);
   const rand = randomStream(47),
     noise = field(1507);
   const sky = c.createLinearGradient(0, 0, 0, line);
-  sky.addColorStop(0, night ? "#102039" : "#e1e9e8");
-  sky.addColorStop(0.5, night ? "#334361" : "#f9f1e3");
-  sky.addColorStop(1, night ? "#de9270" : "#ffdfad");
+  sky.addColorStop(0, night ? "#102039" : "#b5ced2");
+  sky.addColorStop(0.5, night ? "#334361" : "#ffeccd");
+  sky.addColorStop(1, night ? "#de9270" : "#ffcd83");
   c.fillStyle = sky;
   c.fillRect(0, 0, w, h);
   const light = c.createRadialGradient(sunX, sunY, 0, sunX, sunY, radius * 2.6);
@@ -183,9 +179,9 @@ export function drawLand(c: Pen, w: number, h: number, night: boolean) {
     c.globalAlpha = 1;
   }
   const disc = c.createLinearGradient(0, sunY - radius, 0, sunY + radius);
-  disc.addColorStop(0, night ? "#fff8dc" : "#ff5426");
-  disc.addColorStop(0.57, night ? "#f8e2c1" : "#ff7a38");
-  disc.addColorStop(1, night ? "#e8c7b0" : "#ffb361");
+  disc.addColorStop(0, night ? "#fff8dc" : "#ff9737");
+  disc.addColorStop(0.57, night ? "#f8e2c1" : "#ffba39");
+  disc.addColorStop(1, night ? "#e8c7b0" : "#ffe596");
   c.fillStyle = disc;
   c.beginPath();
   c.arc(sunX, sunY, radius, 0, tau);
@@ -215,7 +211,7 @@ export function drawLand(c: Pen, w: number, h: number, night: boolean) {
     }
   }
   c.putImageData(haze, 0, 0);
-  const level = (v: number) => line + (v - 0.744) * h * (1 - 0.425 * tight);
+  const level = (v: number) => line + (v - 0.744) * h * 0.68;
   const shore = new Int32Array(w).fill(line);
   ranges.forEach(([peaks, day, dayMist, dusk, duskMist, rough, trees], k) => {
     const base = line;
@@ -240,8 +236,11 @@ export function drawLand(c: Pen, w: number, h: number, night: boolean) {
       let ragged = 0;
       for (let oct = 0; oct < 8; oct++)
         ragged += noise(27 * u * 2 ** oct, 13 * k + oct) * 0.58 ** oct;
-      v += rough * ragged * (0.15 + 0.85 * unit((u - 0.32) * 6));
-      const y = level(v);
+      v += rough * ragged * 0.9;
+      // Shelter the boat between two steep banks. Keep the middle open.
+      const shoulder = Math.max(0, 1 - u * (2.04 + k * 0.34));
+      const right = Math.max(0, 1 - (1 - u) * 4);
+      const y = level(v) - h * (shoulder * (0.315 - k * 0.027) + right * 0.038);
       height[x] = y;
       c.lineTo(x, Math.min(base, y));
     }
@@ -291,22 +290,6 @@ export function drawLand(c: Pen, w: number, h: number, night: boolean) {
       }
     }
   });
-  // A soft layer of valley fog preserves the contrast of the type.
-  const fog = c.createLinearGradient(0, 0, w * 0.57, 0);
-  fog.addColorStop(0, night ? "#0c1a30d1" : "#faf5e9ed");
-  fog.addColorStop(0.58, night ? "#101d35be" : "#fbf5eae0");
-  fog.addColorStop(1, night ? "#101d3500" : "#fbf5ea00");
-  c.fillStyle = fog;
-  c.save();
-  c.beginPath();
-  c.rect(0, 0, w, line);
-  c.clip();
-  // Taper the veil above the near shore to retain depth and reflections.
-  for (let y = 0; y < line; y += 2) {
-    c.globalAlpha = unit((line - y - h * 0.033) / (h * 0.14));
-    c.fillRect(0, y, w, 2);
-  }
-  c.restore();
   // Shore projecting into the lake. Each point meets its own reflection.
   for (let x = 0; x < w; x++) {
     const u = x / w;

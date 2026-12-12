@@ -1,22 +1,28 @@
 # Qofeno Horizon verification
 
-Tested on 12 December 2026 with Playwright and headless Chromium, using a local Next.js production build of /labs/horizon/, the lab directory, root layout, shared fonts and real navigation. Other labs were outside this local build. The screen sizes are emulations. No physical phone or Safari results are implied.
+Tested on 13 December 2026 (IST). The local Next.js production build included Horizon, the lab directory, the shared layout, fonts and navigation. Playwright ran headless Chromium with software WebGL2. Mobile widths and touch input were emulated. Physical phones and Safari remain untested.
 
-## Motion and interaction
+## Blender and rendering
 
-| Scope | Observations |
+The Blender 4.3.2 export contains 15 material groups, 3,973 vertices and 4,256 triangles. The mesh is 201,723 bytes on disk and approximately 54 kB with gzip. The browser loads the geometry and renderer separately from the HTML. A worker generates two lake views. An intersection observer suspends the rendering loop when the globe leaves the viewport.
+
+| Check | Observed result |
 |---|---|
-| Hero | Tested 1440 × 900, 1280 × 720, 1024 × 768, 768 × 1024 and 390 × 844. Also inspected the first screen from 320 to 1920 pixels wide. Time-separated frames show the flock moving, the boat sailing and the reflection changing. Repeated samples of the lower water settled to a stable value, changed on scroll and returned on reverse. The dusk layer reached full opacity. Audio switched on and off. |
-| Demo | The preview plane moved from 7° to flat. All three sample topics showed their own question and follow-up. The return action restored the first question. Selecting the writing chapter brought the correct sample to the top of the viewport. |
-| Use cases | Notebook marker scale went from 0 to 1. The letter moved from 28% down to its resting position. The compass needle rotated from −95° through a small overshoot to 48°. Reversing direction restored the previous illustration. |
-| Builder | Sheet rotated from 4° about Z and −9° about Y to flat. Changing the task, audience and notes produced matching text on the clipboard. Disabling the clipboard API exposed selected text for manual copying. |
-| FAQ | Lines progressed from 0 through an intermediate width to 1. All four answers were opened and closed with Enter. |
-| Launch | The moon moved from a 68% offset to its full height. The copied link matched the public Atom endpoint. Back to top reached the hero. |
-| Access | Tested skip link, visible keyboard focus, Escape with focus return on the mobile menu, hash navigation, reduced motion and the route back from the lab directory. Checked illustration and transcript descendants for interactive controls. With JavaScript off the headline, eight content sections, static landscape and feed link remained available. |
-| Lifecycle | A local diagnostic read ScrollTrigger.getAll() before and after navigation. Nine triggers initially, six after one-time entrances and still six on resize. Zero with reduced motion and zero on leaving Horizon. Returning created a single set of nine. The diagnostic is excluded from the shipped source. |
+| Framing | Sampled widths from 320 to 1920 px. Rechecked 375 × 812, 390 × 844, 690 × 720, 1024 × 720, 1280 × 720 and 1440 × 900 after adjusting spacing. The hero controls fit both the 375 and 390 px test viewports. |
+| Rotation | Right arrow moved the yacht by 15°. Home returned to zero. A quarter-width drag gave 90°. Spin passed 240° on the way back to 90°. The hull and its reflection changed together. |
+| Touch | A 90 px horizontal swipe rotated the yacht by 103° in a 390 px phone viewport. A vertical gesture starting on the globe scrolled the document by 149 px. |
+| Lighting and playback | Checked dawn and dusk on the rendered globe and on the illustrated fallback. Two screenshots taken 850 ms apart while paused matched byte for byte. Playback changed the next frame. Audio toggled in both directions. |
+| Motion preference | With the OS preference set to reduce, the gulls animated, the yacht turned, smooth wheel handling stayed active on desktop and the three chapters retained their scroll sequence. The globe has a manual pause. |
+| Fallback | With WebGL2 unavailable, the SVG yacht appeared at both times of day and the spin action disappeared. With JavaScript disabled, the first screen retained the title, illustration and link to the demo. |
 
-## Performance and reproducibility
+## Page checks
 
-A 3× CPU throttling run at 1200 × 800 in headless Chromium used one worker for terrain. In this sample the ready canvas appeared around 1.25 s after navigation. The next five seconds contained 258 frame callbacks with a longest interval of 117 ms. Startup had long tasks, including one around 189 ms. These are local measurements. Network and physical-device performance will vary. The worker and bitmap caches are discarded on teardown. Only finite motion and user scroll drive painting.
+| Section | Observed result |
+|---|---|
+| Demo | The preview moved from 7° to flat. All three scripted samples opened their follow-ups and returned to the first question. The writing chapter linked back to the matching example. |
+| Use cases | Notebook markers progressed from 0 to 1. The letter rose from a 28% offset. The compass needle moved from −95° through an overshoot to 48°. All three objects tilted on pointer movement. Reversing scroll restored earlier illustrations. |
+| Prompt builder | The output rotated into place. Changes to the task, audience and notes produced matching text on the clipboard. With clipboard access unavailable the text was selected for manual copying. |
+| FAQ and updates | Rules expanded from 0 to 1. All four answers opened and closed with Enter. The moon rose from a 68% offset. The copied link matched the Atom URL. |
+| Navigation | Tested skip link, anchor focus, mobile menu, Escape with focus return, back to top, switching between desktop and phone layouts, directory navigation and browser back. No page exceptions or console errors were recorded in the interaction runs. |
 
-Run npm ci, npm run check, npm run lint and npm run build from the repository root. Run npm start and open /labs/horizon/. Inspect the opening and end of each motion, navigate by keyboard, test the sample choices and clipboard, resize after returning to the top, then repeat with reduced motion. Screenshots and performance traces were temporary checks and are excluded from the website.
+Run `npm ci`, `npm run lint`, `npm run check`, `npm run build` and `npm start` at the repository root. Open `/labs/horizon/` to repeat the checks. Model regeneration is optional and documented in the README.

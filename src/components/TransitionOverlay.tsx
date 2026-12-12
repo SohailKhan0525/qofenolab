@@ -1,15 +1,18 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 // Within this single-page publication, named sections are the destinations.
 // A brief ink rule marks a transition, while native anchor focus and history remain available.
 export function TransitionOverlay() {
+  const pathname = usePathname();
   const rule = useRef<HTMLDivElement>(null);
   useGSAP(() => {
     const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+    const horizon = pathname === "/labs/horizon" || pathname === "/labs/horizon/";
+    media.add(horizon ? "all" : "(prefers-reduced-motion: no-preference)", () => {
       let transition: gsap.core.Timeline | undefined;
       const mark = () => {
         transition?.kill();
@@ -21,6 +24,6 @@ export function TransitionOverlay() {
       return () => { window.removeEventListener("hashchange", mark); transition?.kill(); };
     });
     return () => media.revert();
-  }, { scope: rule });
+  }, { scope: rule, dependencies: [pathname], revertOnUpdate: true });
   return <div ref={rule} aria-hidden="true" className="route-ink-rule" />;
 }

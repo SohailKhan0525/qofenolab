@@ -31,6 +31,11 @@ export function Brand() {
   );
 }
 const paths = {
+  orbit:
+    "M7 7c-3.1.9-5 2.7-5 4.8C2 15 6.4 17 12 17c5.8 0 10-2 10-5.2C22 9 18.5 7 12 7m3-3-3 3 3 3",
+  pause: "M8 5v14M16 5v14",
+  play: "M7 4l12 8-12 8Z",
+  cube: "M12 2l9 5v10l-9 5-9-5V7l9-5Zm0 20V12L3 7m9 5 9-5",
   arrow: "M4 12h16m-7-7 7 7-7 7",
   upRight: "M5 19 19 5M5 5h14v14",
   down: "M12 3v18M5 14l7 7 7-7",

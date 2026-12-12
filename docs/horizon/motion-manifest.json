@@ -9,18 +9,18 @@
       "sections": [
         {
           "id": "home",
-          "purpose": "Show the assistant and reach a sample",
+          "purpose": "Introduce the assistant and invite visitors to turn the miniature yacht",
           "selector": "#home",
           "engine": "gsap",
-          "recipe": "M049 sunrise and M023 depth",
+          "recipe": "M023 depth and a WebGL glass globe",
           "family": "depth",
-          "trigger": "Load and first viewport of scroll",
-          "start_state": "Sail left of center of light, flock low",
-          "end_state": "Flock settles in 4.32 seconds. Sail continues with scroll.",
-          "mobile": "Portrait framing and stacked copy",
+          "trigger": "Load, pointer, arrow keys, day or dusk, spin and scroll",
+          "start_state": "An illustrated lake appears before the first WebGL frame.",
+          "end_state": "The yacht turns away and the globe moves down as the demo arrives.",
+          "mobile": "Stacked layout with horizontal drag and vertical page scrolling",
           "scroll_linked": true,
-          "animation_source": "src/app/labs/horizon/Motion.tsx",
-          "reduced_motion": "No scrub, entrance or stacking. Flock settles in 4.32 seconds. Sail continues with scroll.",
+          "animation_source": "src/app/labs/horizon/Scenery.tsx",
+          "reduced_motion": "Same sequence as the default by request. The hero provides a manual scene pause.",
           "runtime_evidence": [
             "docs/horizon/verification.md"
           ]
@@ -38,7 +38,7 @@
           "mobile": "Inline choices above transcript",
           "scroll_linked": false,
           "animation_source": "src/app/labs/horizon/Motion.tsx",
-          "reduced_motion": "No scrub, entrance or stacking. Question and answer in reading order",
+          "reduced_motion": "Same sequence as the default by request.",
           "runtime_evidence": [
             "docs/horizon/verification.md"
           ]
@@ -56,7 +56,7 @@
           "mobile": "In-flow notebook before explanation",
           "scroll_linked": true,
           "animation_source": "src/app/labs/horizon/Motion.tsx",
-          "reduced_motion": "No scrub, entrance or stacking. Friday circled and decision verbs highlighted",
+          "reduced_motion": "Same sequence as the default by request.",
           "runtime_evidence": [
             "docs/horizon/verification.md"
           ]
@@ -74,7 +74,7 @@
           "mobile": "In-flow letter, reveal as figure enters",
           "scroll_linked": true,
           "animation_source": "src/app/labs/horizon/Motion.tsx",
-          "reduced_motion": "No scrub, entrance or stacking. Clear deadline visible",
+          "reduced_motion": "Same sequence as the default by request.",
           "runtime_evidence": [
             "docs/horizon/verification.md"
           ]
@@ -92,7 +92,7 @@
           "mobile": "In-flow compass, rotate on entry",
           "scroll_linked": true,
           "animation_source": "src/app/labs/horizon/Motion.tsx",
-          "reduced_motion": "No scrub, entrance or stacking. Needle settles northeast",
+          "reduced_motion": "Same sequence as the default by request.",
           "runtime_evidence": [
             "docs/horizon/verification.md"
           ]
@@ -110,7 +110,7 @@
           "mobile": "Move below text fields",
           "scroll_linked": false,
           "animation_source": "src/app/labs/horizon/Motion.tsx",
-          "reduced_motion": "No scrub, entrance or stacking. Sheet faces reader",
+          "reduced_motion": "Same sequence as the default by request.",
           "runtime_evidence": [
             "docs/horizon/verification.md"
           ]
@@ -128,7 +128,7 @@
           "mobile": "Single column",
           "scroll_linked": false,
           "animation_source": "src/app/labs/horizon/Motion.tsx",
-          "reduced_motion": "No scrub, entrance or stacking. Rules drawn beside accessible disclosures",
+          "reduced_motion": "Same sequence as the default by request.",
           "runtime_evidence": [
             "docs/horizon/verification.md"
           ]
@@ -146,7 +146,7 @@
           "mobile": "Moon below feed options",
           "scroll_linked": true,
           "animation_source": "src/app/labs/horizon/Motion.tsx",
-          "reduced_motion": "No scrub, entrance or stacking. Bright disc over pine ridge",
+          "reduced_motion": "Same sequence as the default by request.",
           "runtime_evidence": [
             "docs/horizon/verification.md"
           ]
@@ -157,12 +157,11 @@
   "illustrations": [
     {
       "id": "lake",
-      "source": "src/app/labs/horizon/Scenery.tsx",
-      "description": "Sail and reflection glide through the mountain pass.",
+      "source": "src/app/labs/horizon/studio.ts",
+      "description": "Scroll changes the yacht angle. A WebGL pass composites glass, water and a moving reflection. Ambient movement can be paused in the hero toolbar.",
       "controls": false,
-      "mode": "finite",
-      "duration_seconds": 4.45,
-      "reduced_motion": "Final still composition in the normal flow"
+      "mode": "scroll",
+      "reduced_motion": "Same sequence as the default by request. The hero provides a manual scene pause."
     },
     {
       "id": "notebook",
@@ -170,7 +169,7 @@
       "description": "Decisions emerge from meeting notes.",
       "controls": false,
       "mode": "scroll",
-      "reduced_motion": "Final still composition in the normal flow"
+      "reduced_motion": "Same sequence as the default by request."
     },
     {
       "id": "letter",
@@ -178,7 +177,7 @@
       "description": "A more direct request rises above the flap.",
       "controls": false,
       "mode": "scroll",
-      "reduced_motion": "Final still composition in the normal flow"
+      "reduced_motion": "Same sequence as the default by request."
     },
     {
       "id": "compass",
@@ -186,7 +185,7 @@
       "description": "The needle settles on a new bearing.",
       "controls": false,
       "mode": "scroll",
-      "reduced_motion": "Final still composition in the normal flow"
+      "reduced_motion": "Same sequence as the default by request."
     },
     {
       "id": "moonrise",
@@ -194,7 +193,7 @@
       "description": "Moon rises beyond the trees.",
       "controls": false,
       "mode": "scroll",
-      "reduced_motion": "Final still composition in the normal flow"
+      "reduced_motion": "Same sequence as the default by request."
     }
   ]
 }
