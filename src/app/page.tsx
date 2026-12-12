@@ -1,3 +1,4 @@
+import Landscape from "./labs/horizon/Landscape";
 import type { Metadata } from "next";
 import { SailCover, DayframeCover, EliteCraftCover, CraftCover } from "@/illustrations/LabCovers";
 import { BuildspoolCover } from "@/illustrations/BuildspoolReel";
@@ -26,6 +27,7 @@ function IdeaFieldCover() {
   </svg>;
 }
 const labs = [
+  { slug: "horizon", name: "Qofeno Horizon", category: "Conversational AI", description: "Try three sample conversations and adapt a prompt for your own notes.", cover: <Landscape /> },
   {
     slug: "idea-field", name: "Idea Field", category: "Student creativity lab",
     description: "Combine two familiar things, write one idea and take away a five-minute challenge card.",

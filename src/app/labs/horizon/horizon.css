@@ -1,0 +1,268 @@
+.horizon {
+  background: #faf7ef;
+  color: #20231d;
+  font:
+    16px Arial,
+    sans-serif;
+  overflow: clip;
+}
+.horizon :is(header, footer, nav, .brand, .choices, .pill, small) {
+  display: flex;
+  align-items: center;
+}
+.horizon :is(header, footer) {
+  padding: 0 6%;
+  height: 90px;
+  justify-content: space-between;
+  border-bottom: 1px solid #25271c33;
+}
+.horizon a {
+  text-decoration: none;
+  color: inherit;
+}
+.horizon nav {
+  gap: 40px;
+  font-size: 15px;
+}
+.horizon a:hover,
+.horizon summary:hover {
+  color: #b43310;
+}
+.horizon .brand {
+  font: bold 32px Georgia;
+  letter-spacing: -2px;
+  gap: 9px;
+}
+.horizon .pill,
+.horizon button {
+  display: inline-flex;
+  gap: 18px;
+  background: #20231d;
+  color: white;
+  padding: 13px 21px;
+  border-radius: 45px;
+  font: 500 15px Arial;
+  border: 0;
+  cursor: pointer;
+}
+.horizon .pill span {
+  font-size: 21px;
+  line-height: 1;
+}
+.horizon .pill:hover,
+.horizon button:hover {
+  background: #ab360f;
+  color: white;
+}
+.horizon .vista {
+  position: relative;
+  height: max(52.78vw, 650px);
+  overflow: hidden;
+  border-bottom: 1px solid;
+}
+.vista > svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: block;
+}
+.horizon .intro {
+  position: relative;
+  padding: min(6.1vw, 130px) 0 0 7.5%;
+  width: 49%;
+}
+.horizon small {
+  font: 600 12px monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  gap: 10px;
+}
+.horizon i {
+  background: #fa5124;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+}
+.horizon h1,
+.horizon h2 {
+  font:
+    normal 9.45vw/0.88 "Times New Roman",
+    serif;
+  letter-spacing: -0.067em;
+  margin: 2vw 0;
+}
+.horizon em {
+  font-family: Georgia, serif;
+}
+.horizon p {
+  font: 400 clamp(18px, 1.42vw, 26px)/1.5 Arial;
+  color: #494b43;
+  margin: 0 0 1.6em;
+  max-width: 42ch;
+}
+.horizon .intro p {
+  max-width: 23em;
+}
+.horizon section .pill {
+  padding: 18px 26px;
+  font-size: 16px;
+  gap: 24px;
+}
+.horizon section:not(.vista) {
+  padding: 7vw 7.5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7vw;
+  border-bottom: 1px solid #20231d44;
+}
+.horizon h2 {
+  font-size: clamp(42px, 5vw, 98px);
+  line-height: 1;
+}
+.horizon article {
+  padding: 8%;
+  border: 1px solid;
+  border-radius: 20px;
+  line-height: 1.55;
+  background: #fffdf9;
+}
+.horizon article p {
+  font-size: 17px;
+  margin: 12px 0;
+}
+.horizon .answer {
+  border-top: 1px solid #ccc;
+  margin-top: 24px;
+  padding-top: 24px;
+}
+.horizon .answer small {
+  color: #b43310;
+  margin-bottom: 12px;
+}
+.horizon .choices {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.horizon button {
+  padding: 12px 15px;
+  border: 1px solid #20231d;
+}
+.horizon button[aria-pressed="false"] {
+  background: transparent;
+  color: inherit;
+}
+.horizon summary {
+  cursor: pointer;
+  padding: 22px 0;
+  border-top: 1px solid #aaa;
+  font-size: 19px;
+}
+.horizon #guide {
+  background: #eeeadd;
+}
+.horizon #launch {
+  background: #ff6339;
+}
+.horizon #launch p {
+  color: inherit;
+}
+@media (max-width: 1000px) {
+  .horizon .intro {
+    padding-left: 5%;
+    width: 52%;
+  }
+  .horizon .vista {
+    height: 590px;
+  }
+  .horizon nav {
+    gap: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .horizon nav {
+    display: none;
+  }
+  .horizon header {
+    height: 74px;
+  }
+  .horizon .brand {
+    font-size: 25px;
+    gap: 4px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  .horizon header .pill {
+    font-size: 13px;
+    gap: 8px;
+    padding: 10px 13px;
+  }
+  .horizon .intro {
+    width: 100%;
+    padding: 44px 6% 0;
+  }
+  .horizon h1 {
+    font-size: min(21vw, 112px);
+    margin: 24px 0;
+  }
+  .horizon .vista {
+    height: auto;
+    padding-bottom: 72vw;
+  }
+  .vista > svg {
+    width: 172%;
+    left: -68%;
+  }
+  .horizon section:not(.vista) {
+    grid-template-columns: 1fr;
+    padding: 60px 6%;
+    gap: 24px;
+  }
+  .horizon h2 {
+    margin: 20px 0;
+  }
+  .horizon button {
+    font-size: 14px;
+    padding: 11px;
+  }
+}
+@media (max-width: 760px) {
+  .horizon header nav {
+    display: none;
+  }
+  .horizon .vista {
+    padding-bottom: 84vw;
+  }
+}
+.horizon .pill span {
+  font-size: 0;
+  width: 16px;
+  height: 16px;
+  position: relative;
+  transform: rotate(-45deg);
+}
+.horizon .intro .pill span {
+  transform: rotate(90deg);
+}
+.horizon .pill span:before,
+.horizon .pill span:after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 7px;
+  width: 15px;
+  border-top: 1.6px solid;
+}
+.horizon .pill span:after {
+  width: 9px;
+  height: 9px;
+  border-right: 1.6px solid;
+  transform: rotate(45deg);
+  top: 2.5px;
+}
+@media (max-width: 760px) {
+  .horizon header nav {
+    display: none !important;
+  }
+}
