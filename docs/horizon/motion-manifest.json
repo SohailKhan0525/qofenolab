@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "status": "implemented",
+  "framework": "nextjs",
+  "routes": [
+    {
+      "path": "/labs/horizon/",
+      "kind": "marketing",
+      "sections": [
+        {
+          "id": "home",
+          "purpose": "Show the assistant and reach a sample",
+          "selector": "#home",
+          "engine": "gsap",
+          "recipe": "M049 sunrise and M023 depth",
+          "family": "depth",
+          "trigger": "Load and first viewport of scroll",
+          "start_state": "Sail left of center of light, flock low",
+          "end_state": "Flock settles in 4.32 seconds. Sail continues with scroll.",
+          "mobile": "Portrait framing and stacked copy",
+          "scroll_linked": true,
+          "animation_source": "src/app/labs/horizon/Motion.tsx",
+          "reduced_motion": "No scrub, entrance or stacking. Flock settles in 4.32 seconds. Sail continues with scroll.",
+          "runtime_evidence": [
+            "docs/horizon/verification.md"
+          ]
+        },
+        {
+          "id": "demo",
+          "purpose": "Test a first question and a follow-up",
+          "selector": "#demo",
+          "engine": "gsap",
+          "recipe": "M074 thread switch",
+          "family": "conversation",
+          "trigger": "Top at 76 percent and on question change",
+          "start_state": "Chat plane angled away",
+          "end_state": "Question and answer in reading order",
+          "mobile": "Inline choices above transcript",
+          "scroll_linked": false,
+          "animation_source": "src/app/labs/horizon/Motion.tsx",
+          "reduced_motion": "No scrub, entrance or stacking. Question and answer in reading order",
+          "runtime_evidence": [
+            "docs/horizon/verification.md"
+          ]
+        },
+        {
+          "id": "reading",
+          "purpose": "Distinguish Friday from the proposed date",
+          "selector": "#reading",
+          "engine": "gsap",
+          "recipe": "M053 meeting annotations",
+          "family": "annotation",
+          "trigger": "Top at 93 percent to center at 53 percent",
+          "start_state": "Closed highlights and foreshortened paper",
+          "end_state": "Friday circled and decision verbs highlighted",
+          "mobile": "In-flow notebook before explanation",
+          "scroll_linked": true,
+          "animation_source": "src/app/labs/horizon/Motion.tsx",
+          "reduced_motion": "No scrub, entrance or stacking. Friday circled and decision verbs highlighted",
+          "runtime_evidence": [
+            "docs/horizon/verification.md"
+          ]
+        },
+        {
+          "id": "writing",
+          "purpose": "See the review request tightened",
+          "selector": "#writing",
+          "engine": "gsap",
+          "recipe": "M062 letter reveal",
+          "family": "assembly",
+          "trigger": "Top at 76 to 29 percent on wide layouts",
+          "start_state": "Letter in envelope",
+          "end_state": "Clear deadline visible",
+          "mobile": "In-flow letter, reveal as figure enters",
+          "scroll_linked": true,
+          "animation_source": "src/app/labs/horizon/Motion.tsx",
+          "reduced_motion": "No scrub, entrance or stacking. Clear deadline visible",
+          "runtime_evidence": [
+            "docs/horizon/verification.md"
+          ]
+        },
+        {
+          "id": "reasoning",
+          "purpose": "Compare timing and reach",
+          "selector": "#reasoning",
+          "engine": "gsap",
+          "recipe": "M025 compass pivot",
+          "family": "rotation",
+          "trigger": "Top at 76 to 29 percent on wide layouts",
+          "start_state": "Needle facing west",
+          "end_state": "Needle settles northeast",
+          "mobile": "In-flow compass, rotate on entry",
+          "scroll_linked": true,
+          "animation_source": "src/app/labs/horizon/Motion.tsx",
+          "reduced_motion": "No scrub, entrance or stacking. Needle settles northeast",
+          "runtime_evidence": [
+            "docs/horizon/verification.md"
+          ]
+        },
+        {
+          "id": "guide",
+          "purpose": "Format and copy a usable prompt",
+          "selector": "#guide",
+          "engine": "gsap",
+          "recipe": "M085 copy and M042 paper alignment",
+          "family": "alignment",
+          "trigger": "Output at 80 percent",
+          "start_state": "Sheet tilted",
+          "end_state": "Sheet faces reader",
+          "mobile": "Move below text fields",
+          "scroll_linked": false,
+          "animation_source": "src/app/labs/horizon/Motion.tsx",
+          "reduced_motion": "No scrub, entrance or stacking. Sheet faces reader",
+          "runtime_evidence": [
+            "docs/horizon/verification.md"
+          ]
+        },
+        {
+          "id": "faq",
+          "purpose": "Check current functionality and launch status",
+          "selector": "#faq",
+          "engine": "gsap",
+          "recipe": "M081 rule drafting",
+          "family": "line",
+          "trigger": "Top at 84 percent",
+          "start_state": "Rules compressed",
+          "end_state": "Rules drawn beside accessible disclosures",
+          "mobile": "Single column",
+          "scroll_linked": false,
+          "animation_source": "src/app/labs/horizon/Motion.tsx",
+          "reduced_motion": "No scrub, entrance or stacking. Rules drawn beside accessible disclosures",
+          "runtime_evidence": [
+            "docs/horizon/verification.md"
+          ]
+        },
+        {
+          "id": "launch",
+          "purpose": "Open or copy public feed",
+          "selector": "#launch",
+          "engine": "gsap",
+          "recipe": "M047 moonrise",
+          "family": "depth",
+          "trigger": "Top at 92 percent to bottom at 93 percent",
+          "start_state": "Low moon, receding sky",
+          "end_state": "Bright disc over pine ridge",
+          "mobile": "Moon below feed options",
+          "scroll_linked": true,
+          "animation_source": "src/app/labs/horizon/Motion.tsx",
+          "reduced_motion": "No scrub, entrance or stacking. Bright disc over pine ridge",
+          "runtime_evidence": [
+            "docs/horizon/verification.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "lake",
+      "source": "src/app/labs/horizon/Scenery.tsx",
+      "description": "Sail and reflection glide through the mountain pass.",
+      "controls": false,
+      "mode": "finite",
+      "duration_seconds": 4.45,
+      "reduced_motion": "Final still composition in the normal flow"
+    },
+    {
+      "id": "notebook",
+      "source": "src/app/labs/horizon/Artifacts.tsx",
+      "description": "Decisions emerge from meeting notes.",
+      "controls": false,
+      "mode": "scroll",
+      "reduced_motion": "Final still composition in the normal flow"
+    },
+    {
+      "id": "letter",
+      "source": "src/app/labs/horizon/Artifacts.tsx",
+      "description": "A more direct request rises above the flap.",
+      "controls": false,
+      "mode": "scroll",
+      "reduced_motion": "Final still composition in the normal flow"
+    },
+    {
+      "id": "compass",
+      "source": "src/app/labs/horizon/Artifacts.tsx",
+      "description": "The needle settles on a new bearing.",
+      "controls": false,
+      "mode": "scroll",
+      "reduced_motion": "Final still composition in the normal flow"
+    },
+    {
+      "id": "moonrise",
+      "source": "src/app/labs/horizon/Nightfall.tsx",
+      "description": "Moon rises beyond the trees.",
+      "controls": false,
+      "mode": "scroll",
+      "reduced_motion": "Final still composition in the normal flow"
+    }
+  ]
+}

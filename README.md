@@ -4,6 +4,7 @@ Qofeno Lab is a collection of interactive browser projects. The home page is a d
 
 | Project | What to try | URL |
 | --- | --- | --- |
+| Qofeno Horizon | Switch the lake from dawn to dusk, try a scripted conversation and build a prompt. | [Open Horizon](https://qofeno.vercel.app/labs/horizon/) |
 | Idea Field | Make and test a small creative idea, then download the card. | [Open Idea Field](https://qofeno.vercel.app/labs/idea-field/) |
 | Meow Lab | Explore the domain-owner AI credit program, review process and application checklist. | [Open Meow Lab](https://qofeno.vercel.app/labs/meow-lab/) |
 | Under Sail | Orbit a Three.js pirate ship on a sunset ocean. Its standalone HTML also runs offline. | [Open Under Sail](https://qofeno.vercel.app/labs/sailboat/) |
@@ -45,3 +46,9 @@ The Under Sail prompt, Dayframe skill, and Qofeno brief are kept with the indivi
 ## Idea Field
 
 A free, eight-section Next.js lab for students. All eight illustrations are original SVG with scoped GSAP; the controls sit outside the artwork. The challenge is session-only and has no sign-up, timer or submission. [Design and verification plan](docs/idea-field/design-plan.md) · [Skill provenance](public/labs/idea-field/skill.txt).
+
+## Qofeno Horizon
+
+The Horizon route renders an illustrated lake at dawn and dusk. A worker paints the terrain and reflection. GSAP drives the sail, flock, scroll transitions and three dimensional paper and compass studies. Audio is synthesized on demand. Each demo is scripted, the prompt builder runs locally, and launch updates use the existing Qofeno Atom feed.
+
+[Design and sources](docs/horizon/design-plan.md) · [Motion coverage](docs/horizon/motion-manifest.json) · [Browser checks](docs/horizon/verification.md)

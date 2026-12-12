@@ -27,7 +27,7 @@ function IdeaFieldCover() {
   </svg>;
 }
 const labs = [
-  { slug: "horizon", name: "Qofeno Horizon", category: "Conversational AI", description: "Try three sample conversations and adapt a prompt for your own notes.", cover: <Landscape /> },
+  { slug: "horizon", name: "Qofeno Horizon", category: "Conversational AI", description: "Sail through three sample conversations, ask a follow-up and build a prompt for your own notes.", cover: <Landscape /> },
   {
     slug: "idea-field", name: "Idea Field", category: "Student creativity lab",
     description: "Combine two familiar things, write one idea and take away a five-minute challenge card.",
